@@ -1,0 +1,5 @@
+{
+  "$schema": "../schema/mzm-connection.schema.json",
+  "connections": [
+  ]
+}

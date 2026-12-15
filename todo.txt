@@ -1,0 +1,21 @@
+items.json:
+- Difficulty based expansions
+
+tech.json
+
+helpers.json
+
+Update readmes:
+- readme.md
+- strats.md
+- logicalRequirements.md
+
+Update /tests/*
+
+/connection/
+
+/enemies/
+
+Remaining /schema/
+
+/scripts/ ?
