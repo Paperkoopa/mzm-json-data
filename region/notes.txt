@@ -1,0 +1,8 @@
+Maps by Paperkoopa
+
+Brinstar (54)
+=============
+West       16
+Central     6
+East       13
+Top         7
