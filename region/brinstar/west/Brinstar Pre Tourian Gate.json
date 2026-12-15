@@ -1,0 +1,144 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 8,
+  "name": "Brinstar Pre Tourian Gate",
+  "area": "Brinstar",
+  "subarea": "Blue",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1, 1, 1, 1, 1],
+    [0, 0, 1, 1, 0]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2, 2, 2, 2, 1],
+        [0, 0, 1, 1, 0]
+      ],
+      "locks": [
+        {
+          "name": "Brinstar Ambush Room Left Gray Lock",
+          "lockType": "gameFlag",
+          "lock": [
+            "f_visitedTourianGateRoom"
+          ],
+          "unlockStrats": [
+            {
+              "name": "Base",
+              "requires": [],
+              "note": "The enemy can be killed with Power Beam. Door locks after visiting the Tourian gate"
+            }
+          ]
+        }
+      ],
+      "devNote": "22 - destination 25"
+    },
+    {
+      "id": 2,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "gray",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1, 1, 1, 1, 2],
+        [0, 0, 1, 1, 0]
+      ],
+      "locks": [
+        {
+          "name": "Brinstar Ambush Room Right Gray Lock",
+          "lockType": "killEnemies",
+          "unlockStrats": [
+            {
+              "name": "Base",
+              "requires": [
+                "f_visitedTourianGateRoom"
+              ],
+              "note": "The enemy can be killed with Power Beam, but only spawns after visiting the Tourian gate"
+            }
+          ]
+        }
+      ],
+      "devNote": "23 - destination 96"
+    },
+    {
+      "id": 3,
+      "name": "Bottom Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1, 1, 1, 1, 1],
+        [0, 0, 2, 2, 0]
+      ],
+      "devNote": "62 - destination 75"
+    }
+  ],
+  "obstacles": [],
+  "enemies": [
+    {
+      "id": "e1",
+      "groupName": "Brinstar Pre Tourian Gate Ambush Dessgeega",
+      "enemyName": "Dessgeega",
+      "quantity": 1,
+      "homeNodes": [2],
+      "spawn": ["f_visitedTourianGateRoom"]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 1},
+        {"id": 3}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 2],
+      "name": "Morph Ball tunnel to the right",
+      "requires": [
+        "Morph"
+      ]
+    },
+    {
+      "id": 2,
+      "link": [2, 1],
+      "name": "Morph Ball tunnel to the left",
+      "requires": [
+        "Morph"
+      ]
+    }
+  ],
+  "notables": [],
+  "nextStratId": 76,
+  "nextNotableId": 1
+}

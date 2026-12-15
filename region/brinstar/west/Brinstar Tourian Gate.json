@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 9,
+  "name": "Brinstar Tourian Gate",
+  "area": "Brinstar",
+  "subarea": "Blue",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1, 1]
+  ],
+  "nodes": [
+      {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "useImplicitComeInNormally": false,
+      "useImplicitComeInWithMockball": false,
+      "mapTileMask": [
+        [2, 1]
+      ],
+      "devNote": "24 - destination 26"
+    },
+    {
+      "id": 2,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "useImplicitComeInNormally": false,
+      "useImplicitComeInWithMockball": false,
+      "mapTileMask": [
+        [1, 2]
+      ],
+      "devNote": "25 - destination 22"
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [2, 2],
+      "name": "Statues Cutscene",
+      "requires": [
+        "f_DefeatedKraid",
+        "f_DefeatedRidley"
+      ],
+      "setsFlags": ["f_TourianOpen"],
+      "note": "Represents the statues moving and opening up the path to Tourian"
+    },
+    {
+      "id": 2,
+      "link": [1, 2],
+      "name": "Tourian Gate opened",
+      "requires": [
+        "f_TourianOpen"
+      ]
+    },
+    {
+      "id": 3,
+      "link": [2, 1],
+      "name": "Tourian Gate opened",
+      "requires": [
+        "f_TourianOpen"
+      ]
+    }
+  ],
+  "notables": [],
+  "nextStratId": 76,
+  "nextNotableId": 1
+}

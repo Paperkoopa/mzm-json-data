@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 11,
+  "name": "Brinstar Tourian Elevator",
+  "area": "Brinstar",
+  "subarea": "Blue",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1],
+    [1]
+  ],
+  "nodes": [
+      {
+      "id": 1,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2],
+        [1]
+      ],
+      "devNote": "26 - destination 24"
+    },
+    {
+      "id": 2,
+      "name": "Elevator",
+      "nodeType": "door",
+      "nodeSubType": "elevator",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "down",
+      "mapTileMask": [
+        [1],
+        [2]
+      ],
+      "devNote": "61 - destination Tourian"
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3}
+      ]
+    }
+  ],
+  "strats": [],
+  "notables": [],
+  "nextStratId": 76,
+  "nextNotableId": 1
+}

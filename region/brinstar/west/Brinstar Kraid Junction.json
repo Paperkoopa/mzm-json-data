@@ -1,0 +1,322 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 1,
+  "name": "Brinstar Kraid Junction",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1],
+    [1],
+    [1],
+    [1],
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [2],
+        [1],
+        [1],
+        [1]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Top Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018eb6",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [2],
+        [1],
+        [1],
+        [1]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Bottom Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018eb6",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [2],
+        [2],
+        [2]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Top Item",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Missile",
+      "nodeAddress": "0x786DE",
+      "mapTileMask": [
+        [2],
+        [1],
+        [1],
+        [1],
+        [1]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Ball Cannon",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "nodeAddress": "0x0018eb6",
+      "mapTileMask": [
+        [1],
+        [1],
+        [1],
+        [1],
+        [2]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Lower Section",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [1],
+        [1],
+        [2],
+        [2],
+        [2]
+      ]
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "A",
+      "name": "Top Bomb Blocks",
+      "obstacleType": "inanimate",
+      "note": "These stay permanently destroyed"
+    },
+    {
+      "id": "C",
+      "name": "Top Shot Blocks",
+      "obstacleType": "inanimate",
+      "note": "These blocks are in the way when trying to Speed Booster charge (not relevant in vanilla layout)"
+    },
+    {
+      "id": "D",
+      "name": "Speed Booster Block",
+      "obstacleType": "inanimate",
+      "note": "The bottom Speed Booster block is not considered a separate obstacle, so just the top one is used"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e1",
+      "groupName": "Kraid Junction Top Zoomer",
+      "enemyName": "Zoomer",
+      "quantity": 1,
+      "homeNodes": [1, 2]
+    },
+    {
+      "id": "e2",
+      "groupName": "Kraid Junction Bottom Zoomers",
+      "enemyName": "Zoomer",
+      "quantity": 3,
+      "homeNodes": [6]
+    },
+    {
+      "id": "e3",
+      "groupName": "Kraid Junction Rippers",
+      "enemyName": "Ripper",
+      "quantity": 2,
+      "homeNodes": [6]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 4},
+        {"id": 6}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 3},
+        {"id": 6}
+      ]
+    },
+    {
+      "from": 4,
+      "to": [
+        {"id": 1},
+        {"id": 4}
+      ]
+    },
+    {
+      "from": 5,
+      "to": [
+        {"id": 4},
+        {"id": 5},
+        {"id": 6}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 3,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "link": [1, 1],
+      "name": "Leave with Runway, Left with broken shot blocks",
+      "requires": [
+        {"obstaclesNotCleared": ["A"]},
+        {"obstaclesCleared": ["C"]}
+      ],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 12,
+          "openEnd": 0
+        }
+      },
+      "note": "Can be made permanently impossible if bomb blocks are broken"
+    },
+    {
+      "id": 3,
+      "link": [2, 2],
+      "name": "Leave with Runway, Upper Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 3,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "link": [2, 2],
+      "name": "Leave with Runway, Upper Right with broken shot blocks",
+      "requires": [
+        {"obstaclesNotCleared": ["A"]},
+        {"obstaclesCleared": ["C"]}
+      ],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 12,
+          "openEnd": 0
+        }
+      },
+      "note": "Can be made permanently impossible if bomb blocks are broken"
+    },
+    {
+      "id": 5,
+      "link": [1, 6],
+      "name": "Break Bride Bomb Blocks from above",
+      "requires": [
+        "h_destroyBombBlocks"
+      ]
+    },
+    {
+      "id": 5,
+      "link": [6, 1],
+      "name": "Break Bridge Bomb Blocks from below",
+      "requires": [
+        "h_destroyBombBlocks"
+      ],
+      "devNote": "TODO: ID, req Morph jump or PBs"
+    },
+    {
+      "id": 6,
+      "link": [6, 5],
+      "name": "Break Morph Ball Cannon Bomb Blocks",
+      "requires": [
+        "h_destroyBombBlocks"
+      ]
+    },
+    {
+      "id": 7,
+      "link": [5, 4],
+      "name": "Use Morph Ball Cannon",
+      "requires": [
+        "h_useMorphBallCannon"
+      ]
+    },
+    {
+      "id": 8,
+      "link": [1, 4],
+      "name": "Shinespark in upper section",
+      "entranceCondition": {
+        "comeInWithSpark": {}
+      },
+      "requires": [
+        {"shinespark": {"frames": 0, "excessFrames": 0}}
+      ],
+      "devNote": "TODO: Add shinespark frames"
+    },
+    {
+      "id": 9,
+      "link": [6, 4],
+      "name": "Shinespark in lower section",
+      "entranceCondition": {
+        "comeInWithSpark": {}
+      },
+      "requires": [
+        {"shinespark": {"frames": 0, "excessFrames": 0}}
+      ],
+      "devNote": "TODO: Add shinespark frames"
+    },
+    {
+      "id": 3,
+      "link": [2, 2],
+      "name": "Leave with Runway, Lower Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 6,
+          "gentleUpTiles": 2,
+          "openEnd": 0
+        }
+      }
+    }
+  ],
+  "notables": [],
+  "nextStratId": 76,
+  "nextNotableId": 1
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 8,
+  "name": "Brinstar Kraid Elevator",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1, 1],
+    [1, 0]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2, 1],
+        [1, 0]
+      ],
+      "devNote": "8 - destination 4"
+    },
+    {
+      "id": 2,
+      "name": "Elevator",
+      "nodeType": "door",
+      "nodeSubType": "elevator",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "down",
+      "mapTileMask": [
+        [1, 1],
+        [2, 0]
+      ],
+      "devNote": "9 - destination Kraid 0"
+    },
+    {
+      "id": 3,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "red",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1, 2],
+        [1, 0]
+      ],
+      "devNote": "79 - destination 78"
+    }
+  ],
+  "obstacles": [],
+  "enemies": [
+    {
+      "id": "e1",
+      "groupName": "Kraid Elevator Room Zoomers",
+      "enemyName": "Zoomer",
+      "quantity": 3,
+      "betweenNodes": [1, 8],
+      "spawn": ["f_KraidDefeated"]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 2},
+        {"id": 3}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 3],
+      "name": "Through crumbling Kraid wall",
+      "requires": [
+        "f_KraidDefeated"
+      ]
+    }
+  ],
+  "notables": [],
+  "nextStratId": 76,
+  "nextNotableId": 1
+}

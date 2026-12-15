@@ -1,0 +1,138 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 40,
+  "name": "Brinstar Speed Booster Shortcut",
+  "area": "Brinstar",
+  "subarea": "Central",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Right Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "89 - destination 88"
+    },
+    {
+      "id": 2,
+      "name": "Left Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "90 - destination 91"
+    },
+    {
+      "id": 3,
+      "name": "Missile Expansion",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Missile",
+      "mapTileMask": [
+        [2]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Top Right Speed Booster Recharge Slope",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [2]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Bottom Right Junction",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [2]
+      ],
+      "note": "Enables Shinespark to the right if Bomb Blocks are destroyed"
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "A",
+      "name": "Speed Booster Blocks",
+      "obstacleType": "inanimate"
+    },
+    {
+      "id": "B",
+      "name": "Chain Bomb Blocks",
+      "obstacleType": "inanimate"
+    }
+  ],
+  "enemies": [
+    {
+        "id": "e1",
+        "groupName": "Rippers",
+        "enemyName": "Ripper",
+        "quantity": 2,
+        "homeNodes": [5]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2},
+        {"id": 3},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 2},
+        {"id": 3},
+        {"id": 4},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 4,
+      "to": [
+        {"id": 3},
+        {"id": 4},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 5,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3},
+        {"id": 4},
+        {"id": 5}
+      ]
+    }
+  ],
+  "strats": [
+
+  ],
+  "notables": []
+}

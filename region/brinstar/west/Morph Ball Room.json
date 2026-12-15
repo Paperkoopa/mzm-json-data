@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 0,
+  "name": "Morph Ball Room",
+  "area": "Brinstar",
+  "subarea": "Blue",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0],
+    [1, 1, 1, 1, 1],
+    [0, 0, 1, 0, 0]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Crateria Shaft",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018eb6",
+      "doorOrientation": "up",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [0, 0, 2, 0, 0],
+        [0, 0, 2, 0, 0],
+        [1, 1, 1, 1, 1],
+        [0, 0, 1, 0, 0]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [0, 0, 1, 0, 0],
+        [0, 0, 1, 0, 0],
+        [1, 1, 1, 1, 2],
+        [0, 0, 1, 0, 0]
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Pedestal Item",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Morph",
+      "nodeAddress": "0x786DE",
+      "mapTileMask": [
+        [0, 0, 1, 0, 0],
+        [0, 0, 1, 0, 0],
+        [2, 1, 1, 1, 1],
+        [0, 0, 1, 0, 0]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Ball Cannon",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [0, 0, 1, 0, 0],
+        [0, 0, 1, 0, 0],
+        [1, 1, 1, 1, 1],
+        [0, 0, 2, 0, 0]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Central Junction",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [0, 0, 1, 0, 0],
+        [0, 0, 1, 0, 0],
+        [1, 2, 2, 2, 1],
+        [0, 0, 1, 0, 0]
+      ]
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "A",
+      "name": "Bomb Blocks",
+      "obstacleType": "inanimate"
+    },
+    {
+      "id": "B",
+      "name": "Power Bomb Blocks",
+      "obstacleType": "inanimate"
+    },
+    {
+      "id": "C",
+      "name": "Speed Booster Blocks",
+      "obstacleType": "inanimate"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e1",
+      "groupName": "Morph Ball Room Zoomers",
+      "enemyName": "Zoomer",
+      "quantity": 6,
+      "homeNodes": [3, 5]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 3},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 4,
+      "to": [
+        {"id": 4},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 5,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3},
+        {"id": 4},
+        {"id": 5}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 5],
+      "name": "Crumble Blocks from Crateria shaft",
+      "entranceCondition": {
+        "comeInNormally": {}
+      },
+      "requires": []
+    },
+    {
+      "id": 1,
+      "link": [5, 1],
+      "name": "Go up Crateria shaft",
+      "requires": [
+        "h_useMorphBallCannon",
+        {
+          "obstaclesCleared": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "link": [1, 1],
+      "name": "Leave with Runway, Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 4,
+          "openEnd": 1
+        }
+      }
+    }
+  ],
+  "notables": [],
+  "nextStratId": 76,
+  "nextNotableId": 1
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 29,
+  "name": "Ripper Climb Room",
+  "area": "Brinstar",
+  "subarea": "Central",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1],
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Right Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2],
+        [1]
+      ],
+      "devNote": "81 - destination 80"
+    },
+    {
+      "id": 2,
+      "name": "Left Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [2]
+      ],
+      "devNote": "82 - destination 83"
+    },
+    {
+      "id": 3,
+      "name": "Missile Expansion",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Missile",
+      "mapTileMask": [
+        [2],
+        [1]
+      ]
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 3}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [2, 2],
+      "name": "Leave through bottom left tunnel",
+      "requires": ["Morph"]
+    },
+    {
+      "id": 2,
+      "link": [3, 1],
+      "name": "Leave through top right tunnel",
+      "requires": ["h_enterRaisedMorphTunnel"]
+    },
+    {
+      "id": 3,
+      "link": [3, 2],
+      "name": "Drop to lower level through Crumble Block",
+      "requires": ["h_destroyBombBlocks"]
+    }
+  ],
+  "notables": []
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 34,
+  "name": "Central Brinstar Save Room",
+  "area": "Brinstar",
+  "subarea": "Central",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "73 - destination 72"
+    },
+    {
+      "id": 2,
+      "name": "Save Station",
+      "nodeType": "utility",
+      "nodeSubType": "save",
+      "utility": ["save"],
+      "mapTileMask": [
+        [2]
+      ]
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 1],
+      "name": "Leave with Runway",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 11,
+          "openEnd": 0,
+          "steepUpTiles": 2,
+          "steepDownTiles": 1
+        }
+      }
+    }
+  ],
+  "notables": []
+}

@@ -1,0 +1,164 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 12,
+  "name": "First Missile Room",
+  "area": "Brinstar",
+  "subarea": "Central",
+  "roomAddress": "0x79E9F",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2, 1, 1, 1, 1, 1, 1, 1, 1]
+      ],
+      "devNote": "27 - destination 21"
+    },
+    {
+      "id": 2,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018e9e",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1, 1, 1, 1, 1, 2, 2, 2, 2]
+      ],
+      "devNote": "28 - destination 59"
+    },
+    {
+      "id": 3,
+      "name": "Charge Beam",
+      "nodeType": "item",
+      "nodeSubType": "hidden",
+      "nodeItem": "Charge",
+      "locks": [
+        {
+          "name": "Deorem Miniboss",
+          "lockType": "bossFight",
+          "unlockStrats": [{
+            "name": "Defeat Deorem",
+            "requires": [{"not": "f_DefeatedDeorem"}],
+            "link": [5, 3],
+            "setsFlags": ["f_DefeatedDeorem"]
+          }]
+        }
+      ],
+      "mapTileMask": [
+        [1, 2, 1, 1, 1, 1, 1, 1, 1]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Missile Expansion",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Missile",
+      "mapTileMask": [
+        [1, 1, 2, 2, 1, 1, 1, 1, 1]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Deorem Arena",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [1, 2, 1, 1, 1, 1, 1, 1, 1]
+      ]
+    }
+  ],
+  "obstacles": [],
+  "enemies": [
+    {
+        "id": "e1",
+        "groupName": "Deorem",
+        "enemyName": "Deorem",
+        "quantity": 1,
+        "homeNodes": [3],
+        "spawn": ["Missile"],
+        "stopSpawn": ["f_DefeatedDeorem"]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2},
+        {"id": 4}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 3},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 4,
+      "to": [
+        {"id": 2},
+        {"id": 4},
+        {"id": 5}
+      ]
+    },
+    {
+      "from": 5,
+      "to": [
+        {"id": 1},
+        {"id": 3},
+        {"id": 4},
+        {"id": 5}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": ["f_DefeatedDeorem"],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 29,
+          "openEnd": 0,
+          "gentleUpTiles": 2
+        }
+      }
+    },
+    {
+      "id": 2,
+      "link": [2, 2],
+      "name": "Leave with Runway, Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 29,
+          "openEnd": 1,
+          "gentleDownTiles": 2,
+          "steepUpTiles": 1,
+          "steepDownTiles": 2
+        }
+      }
+    }
+  ],
+  "notables": []
+}

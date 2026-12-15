@@ -1,0 +1,365 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 7,
+  "name": "Central Brinstar Main Shaft",
+  "area": "Brinstar",
+  "subarea": "Central",
+  "roomAddress": "0x79F64",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1],
+    [1],
+    [1],
+    [1],
+    [1],
+    [1],
+    [1],
+    [1],
+    [1],
+    [1]
+  ],
+  "nodes": [
+      {
+      "id": 1,
+      "name": "Top Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018ef2",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [2],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1]
+      ],
+      "devNote": "18 - destination 60"
+    },
+    {
+      "id": 2,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018ee6",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [2],
+        [1],
+        [1],
+        [1],
+        [1]
+      ],
+      "devNote": "19 - destination 17"
+    },
+    {
+      "id": 3,
+      "name": "Upper Middle Right Door",
+      "nodeType": "door",
+      "nodeSubType": "red",
+      "nodeAddress": "0x0018ef2",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [2],
+        [1],
+        [1],
+        [1],
+        [1]
+      ],
+      "locks": [
+        {
+          "name": "Brown Brinstar Main Shaft Red Lock",
+          "lockType": "coloredDoor",
+          "unlockStrats": [
+            {
+              "name": "Base",
+              "requires": [
+                "h_openRedDoor"
+              ]
+            }
+          ]
+        }
+      ],
+      "devNote": "20 - destination 29"
+    },
+    {
+      "id": 4,
+      "name": "Bottom Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018ef2",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [2]
+      ],
+      "devNote": "21 - destination 27"
+    },
+    {
+      "id": 5,
+      "name": "Lower Middle Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "nodeAddress": "0x0018ef2",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [2],
+        [1],
+        [1],
+        [1]
+      ],
+      "devNote": "72 - destination 73"
+    },
+    {
+      "id": 6,
+      "name": "Top Left Morph Tunnel",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018ef2",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1]
+      ],
+      "devNote": "80 - destination 81"
+    },
+    {
+      "id": 7,
+      "name": "Bottom Left Morph Tunnel",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "nodeAddress": "0x0018ef2",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [1],
+        [2]
+      ],
+      "devNote": "88 - destination 89"
+    },
+    {
+      "id": 8,
+      "name": "Main Junction",
+      "nodeType": "junction",
+      "nodeSubType": "junction",
+      "mapTileMask": [
+        [1],
+        [2],
+        [2],
+        [2],
+        [2],
+        [2],
+        [2],
+        [2],
+        [2],
+        [1]
+      ]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e1",
+      "groupName": "Brown Brinstar Shaft Lower Zoomers",
+      "enemyName": "Zoomer",
+      "quantity": 8,
+      "betweenNodes": [4, 5],
+      "devNote": "TODO: Fix homeNodes"
+    },
+    {
+      "id": "e2",
+      "groupName": "Brown Brinstar Shaft Lower Rippers",
+      "enemyName": "Ripper",
+      "quantity": 3,
+      "betweenNodes": [4, 5],
+      "devNote": "TODO: Fix homeNodes"
+    },
+    {
+      "id": "e3",
+      "groupName": "Brown Brinstar Shaft Top Zoomer",
+      "enemyName": "Zoomer",
+      "quantity": 1,
+      "homeNodes": [6]
+    },
+    {
+      "id": "e4",
+      "groupName": "Brown Brinstar Shaft Top Rippers",
+      "enemyName": "Ripper",
+      "quantity": 2,
+      "homeNodes": [6]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 6},
+        {"id": 8}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2},
+        {"id": 8}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 3},
+        {"id": 8}
+      ]
+    },
+    {
+      "from": 4,
+      "to": [
+        {"id": 4},
+        {"id": 7},
+        {"id": 8}
+      ]
+    },
+    {
+      "from": 5,
+      "to": [
+        {"id": 5},
+        {"id": 8}
+      ]
+    },
+    {
+      "from": 6,
+      "to": [
+        {"id": 1},
+        {"id": 6},
+        {"id": 8}
+      ]
+    },
+    {
+      "from": 7,
+      "to": [
+        {"id": 4},
+        {"id": 7}
+      ]
+    },
+    {
+      "from": 8,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3},
+        {"id": 4},
+        {"id": 5},
+        {"id": 6},
+        {"id": 8}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "id": 1,
+      "link": [1, 1],
+      "name": "Leave With Runway, Upper Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 7,
+          "openEnd": 1,
+          "gentleUpTiles": 2,
+          "steepUpTiles": 1
+        }
+      },
+      "devNote": "TODO: Add remaining runway strats"
+    },
+    {
+      "id": 2,
+      "link": [7, 4],
+      "name": "Through Crumble Block and Bomb Block from lower left Morph Ball tunnel",
+      "requires": [
+        "Morph",
+        "h_destroyBombBlocks"
+      ]
+    },
+    {
+      "id": 3,
+      "link": [4, 7],
+      "name": "Ball Spark into bottom left Morph Ball tunnel",
+      "entranceCondition": {
+        "comeInWithBallSpark": {
+          "position": "bottom"
+        }
+      },
+      "requires": [],
+      "devNote": "TODO: Check if comeInWithBallSpark implies speedbooster, hi-jump and morph ball automatically"
+    },
+    {
+      "id": 4,
+      "link": [4, 7],
+      "name": "Speedball into bottom left Morph Ball tunnel",
+      "entranceCondition": {
+        "comeInSpeedballing": {}
+      },
+      "requires": [],
+      "devNote": "TODO: Check if comeInSpeedballing implies speedbooster, hi-jump and morph ball automatically"
+    },
+    {
+      "id": 5,
+      "link": [7, 4],
+      "name": "Speedball out of bottom left Morph Ball tunnel",
+      "entranceCondition": {
+        "comeInSpeedballing": {}
+      },
+      "requires": [],
+      "devNote": "TODO: Check if comeInSpeedballing implies speedbooster, hi-jump and morph ball automatically"
+    }
+  ]
+}
