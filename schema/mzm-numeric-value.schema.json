@@ -1,11 +1,11 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-numeric-value.schema.json",
+  "$id": "https://raw.githubusercontent.com/Paperkoopa/mzm-json-data/master/schema/mzm-numeric-value.schema.json",
   "definitions": {
     "nonNegativeIntegerValue": {
       "oneOf": [
         {"type": "integer", "minimum": 0},
-        {"type": "string", "$ref": "m3-numeric-parameters.schema.json"},
+        {"type": "string", "$ref": "mzm-numeric-parameters.schema.json"},
         {"type": "object"}
       ],
       "default": 1,

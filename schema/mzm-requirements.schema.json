@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-requirements.schema.json",
-  "title": "Super Metroid Logical Requirements Schema",
+  "$id": "https://raw.githubusercontent.com/Paperkoopa/mzm-json-data/master/schema/mzm-requirements.schema.json",
+  "title": "Metroid: Zero Mission Logical Requirements Schema",
   "definitions": {
     "logicalRequirements": {
       "type": "array",
@@ -9,7 +9,7 @@
       "description": "A logical condition that takes the form of equipment, tech, and flag requirements.",
       "items": {
         "oneOf": [
-          {"type": "string", "$ref": "m3-string-requirements.schema.json"},
+          {"type": "string", "$ref": "mzm-string-requirements.schema.json"},
           {"type": "object"}
         ],
         "title": "Logical element",
@@ -47,7 +47,7 @@
                 "description": "The type of ammo that must be spent"
               },
               "count": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                 "title": "Ammo Count",
                 "description": "The amount of ammo that must be spent."
               }
@@ -67,7 +67,7 @@
                 "description": "The type of ammo that can be drained"
               },
               "count": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                 "title": "Ammo Count",
                 "description": "The amount of ammo that can be drained."
               }
@@ -97,7 +97,7 @@
                 "enum": ["Missile", "Super", "PowerBomb", "RegularEnergy", "ReserveEnergy", "Energy"]
               },
               "limit": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                 "title": "Limit",
                 "description": "The level of resource quantity that the partial refill stops at."
               }
@@ -158,22 +158,22 @@
             }
           },
           "acidFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Acid Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in acid."
           },
           "gravitylessAcidFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Gravityless Acid Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in acid, with Gravity Suit turned off, even if available."
           },
           "draygonElectricityFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Draygon Electricity Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames grapples to a broken Draygon turret."
           },
           "shineChargeFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Shinecharge Frames",
             "description": "Fulfilled by spending the given amount of frames with an active shinecharge."
           },
@@ -195,34 +195,34 @@
                 "description": "The name of the enemy attack that damage must be taken from, as found in the enemy's list of attacks (in the enemies file)."
               },
               "hits": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                 "title": "Number of Hits",
                 "description": "The number of hits that must be taken."
               }
             }
           },
           "cycleFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Cycle Frames",
             "description": "Fulfilled by spending an amount of time in a room, measured in in-game frames, as part of a farming cycle."
           },
           "simpleCycleFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Cycle Frames",
             "description": "Fulfilled by spending an amount of time in a room, measured in in-game frames, as part of a farming cycle, doing a simple action that does not require lenience."
           },
           "heatFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Heat Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in a heat room."
           },
           "simpleHeatFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Simple Heat Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in a heat room, doing a simple action that does not require lenience."
           },
           "suitlessHeatFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Suitless Heat Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in a heat room, with heat-protection (Varia and Gravity Suit) turned off, even if available."
           },
@@ -233,7 +233,7 @@
             "additionalProperties": false,
             "properties": {
               "frames": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue"
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue"
               },
               "drops": {
                 "type": "array",
@@ -257,22 +257,22 @@
             }
           },
           "gravitylessHeatFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Gravityless Heat Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in a heated environment, with Gravity Suit turned off, even if available."
           },
           "hibashiHits": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Hibashi Hits",
             "description": "Fulfilled by spending an amount of energy that corresponds to taking a number of hits from Norfair flame pillars (called Hibashi)."
           },
           "lavaFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Lava Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in lava."
           },
           "gravitylessLavaFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Gravityless Lava Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames in lava, with Gravity Suit turned off, even if available."
           },
@@ -283,7 +283,7 @@
             "additionalProperties": false,
             "properties": {
               "frames": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue"
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue"
               },
               "drops": {
                 "type": "array",
@@ -307,12 +307,12 @@
             }
           },
           "samusEaterCycles": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Samus Eater Cycles",
             "description": "Fulfilled by spending an amount of energy that correlates to falling into a floor Samus Eater."
           },
           "metroidFrames": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Metroid Frames",
             "description": "Fulfilled by spending an amount of energy that corresponds to spending a number of frames drained by a Metroid."
           },
@@ -333,7 +333,7 @@
                   "description": "The type of resource that will be reduced."
                 },
                 "count": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "title": "Resource Count",
                   "description": "The maximum amount of the resource that Samus can keep."
                 }
@@ -347,12 +347,12 @@
             "additionalProperties": false,
             "properties": {
               "minReserveEnergy": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                 "description": "Minimum energy in reserves which will satisfy this requirement",
                 "default": 1
               },
               "maxReserveEnergy": {
-                "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                 "description": "Maximum energy in reserves which will satisfy this requirement",
                 "default": 400
               },
@@ -365,17 +365,17 @@
             }
           },
           "spikeHits": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Spike Hits",
             "description": "Fulfilled by spending an amount of energy that corresponds to taking a number of hits from spikes."
           },
           "thornHits": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Thorn Hits",
             "description": "Fulfilled by spending an amount of energy that corresponds to taking a number of hits from thorns (the less damaging spikes found mainly in Brinstar)."
           },
           "electricityHits": {
-            "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+            "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
             "title": "Electricity Hits",
             "description": "Fulfilled by spending an amount of energy that corresponds to taking a number of hits from electricity found in Wrecked Ship."
           },
@@ -420,7 +420,7 @@
                   "description": "The type of resource held."
                 },
                 "count": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "title": "Resource Count",
                   "description": "The amount of resource capacity that Samus must have."
                 }
@@ -445,7 +445,7 @@
                   "description": "The type of resource held."
                 },
                 "count": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "title": "Resource Count",
                   "description": "The amount of resource capacity that Samus must not exceed."
                 }
@@ -469,7 +469,7 @@
                   "description": "The type of resource held."
                 },
                 "count": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "title": "Resource Count",
                   "description": "The amount of the resource that Samus must have."
                 }
@@ -493,7 +493,7 @@
                   "description": "The type of resource held."
                 },
                 "count": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "title": "Resource Count",
                   "description": "The amount of the resource that Samus must spend."
                 }
@@ -517,7 +517,7 @@
                   "description": "The type of resource held."
                 },
                 "count": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "title": "Resource Count",
                   "description": "The amount of the resource that Samus must not be missing, relative to being full."
                 }

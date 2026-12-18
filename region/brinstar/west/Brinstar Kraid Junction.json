@@ -248,9 +248,10 @@
     {
       "id": 5,
       "link": [1, 6],
-      "name": "Break Bride Bomb Blocks from above",
+      "name": "Break Bridge Bomb Blocks from above",
       "requires": [
-        "h_destroyBombBlocks"
+        "h_destroyBombBlocks",
+        "canRiskPermanentLossOfAccess"
       ]
     },
     {

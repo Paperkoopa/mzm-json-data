@@ -163,7 +163,7 @@
       "link": [5, 1],
       "name": "Go up Crateria shaft",
       "requires": [
-        "h_useMorphBallCannon",
+        "h_useBallCannon",
         {
           "obstaclesCleared": ["A", "B"]
         }

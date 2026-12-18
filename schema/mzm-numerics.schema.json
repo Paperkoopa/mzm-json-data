@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-numerics.schema.json",
+  "$id": "https://raw.githubusercontent.com/Paperkoopa/mzm-json-data/master/schema/mzm-numerics.schema.json",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -42,7 +42,7 @@
                   "pattern": "^(.*)$"
                 },
                 "value": {
-                  "$ref": "m3-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
+                  "$ref": "mzm-numeric-value.schema.json#/definitions/nonNegativeIntegerValue",
                   "description": "The default value of this numeric parameter"
                 },
                 "minimum": {
@@ -56,10 +56,10 @@
                   "description": "The maximum allowable value of this numeric parameter"
                 },
                 "note": {
-                  "$ref": "m3-note.schema.json#/definitions/note"
+                  "$ref": "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref": "m3-note.schema.json#/definitions/devNote"
+                  "$ref": "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }

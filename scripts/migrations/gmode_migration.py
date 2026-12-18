@@ -243,7 +243,7 @@ args = parser.parse_args()
 
 for path in sorted(args.path.glob("**/*.json")):
     room_json = json.load(path.open("r"))
-    if room_json.get("$schema") != "../../../schema/m3-room.schema.json":
+    if room_json.get("$schema") != "../../../schema/mzm-room.schema.json":
         continue
     print("Processing", path)
     migrate_room(room_json)

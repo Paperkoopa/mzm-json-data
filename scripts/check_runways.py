@@ -3,7 +3,7 @@ from pathlib import Path
 
 for path in sorted(Path("../region/").glob("**/*.json")):
     room_json = json.load(path.open("r"))
-    if room_json.get("$schema") != "../../../schema/m3-room.schema.json":
+    if room_json.get("$schema") != "../../../schema/mzm-room.schema.json":
         continue
 
     runway_nodes = set()

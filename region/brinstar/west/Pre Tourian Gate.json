@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schema/mzm-room.schema.json",
   "id": 8,
-  "name": "Brinstar Pre Tourian Gate",
+  "name": "Pre Tourian Gate",
   "area": "Brinstar",
   "subarea": "Blue",
   "roomAddress": "0x79E9F",

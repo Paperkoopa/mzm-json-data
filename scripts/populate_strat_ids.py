@@ -1,7 +1,7 @@
 # Tool to assign strat IDs to strats where they are missing.
 # This also performs auto-formatting.
 #
-# To use, run "python populate_strat_ids.py" from a working directory of "sm-json-data/scripts".
+# To use, run "python populate_strat_ids.py" from a working directory of "mzm-json-data/scripts".
 
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ import format_json
 for path in sorted(Path("../region/").glob("**/*.json")):
     room_str = path.open("r").read()
     room_json = json.loads(room_str)
-    if room_json.get("$schema") != "../../../schema/m3-room.schema.json":
+    if room_json.get("$schema") != "../../../schema/mzm-room.schema.json":
         continue
 
     next_id = room_json.get("nextStratId", 1)

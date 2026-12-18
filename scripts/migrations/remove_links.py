@@ -16,7 +16,7 @@ if not args.path.exists():
 for path in sorted(args.path.glob("**/*.json")):
     room_json = json.load(path.open("r"))
     schema = room_json.get("$schema")
-    if schema is None or schema.split("/")[-1] != "m3-room.schema.json":
+    if schema is None or schema.split("/")[-1] != "mzm-room.schema.json":
         continue
     print("Processing", path)
     del room_json["links"]

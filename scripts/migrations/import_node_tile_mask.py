@@ -16,7 +16,7 @@ room_geom_by_addr = {room["rom_address"]: room for room in room_geom_list}
 
 for path in sorted(Path("../region/").glob("**/*.json")):
     room_json = json.load(path.open("r"))
-    if room_json.get("$schema") != "../../../schema/m3-room.schema.json":
+    if room_json.get("$schema") != "../../../schema/mzm-room.schema.json":
         continue
 
     addr = int(room_json["roomAddress"], 16)

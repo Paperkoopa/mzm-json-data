@@ -1,7 +1,7 @@
 {
   "$schema": "../../../schema/mzm-room.schema.json",
   "id": 29,
-  "name": "Ripper Climb Room",
+  "name": "Ripper Climb Reward",
   "area": "Brinstar",
   "subarea": "Central",
   "roomAddress": "0x79E9F",
@@ -81,20 +81,27 @@
       "id": 1,
       "link": [2, 2],
       "name": "Leave through bottom left tunnel",
-      "requires": ["Morph"]
+      "requires": [
+        "Morph"
+      ]
     },
     {
       "id": 2,
       "link": [3, 1],
       "name": "Leave through top right tunnel",
-      "requires": ["h_enterRaisedMorphTunnel"]
+      "requires": [
+        "h_enterRaisedMorphTunnel"
+      ]
     },
     {
       "id": 3,
       "link": [3, 2],
       "name": "Drop to lower level through Crumble Block",
-      "requires": ["h_destroyBombBlocks"]
+      "requires": [
+        "h_destroyBombBlocks"
+      ]
     }
   ],
-  "notables": []
+  "notables": [],
+  "nextStratId": 1
 }

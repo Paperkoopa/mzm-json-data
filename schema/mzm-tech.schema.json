@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-tech.schema.json",
+  "$id": "https://raw.githubusercontent.com/Paperkoopa/mzm-json-data/master/schema/mzm-tech.schema.json",
   "type": "object",
-  "title": "Super Metroid Tech Schema",
+  "title": "Metroid: Zero Mission Tech Schema",
   "definitions": {
     "tech": {
       "type": "object",
@@ -23,23 +23,23 @@
           "pattern": "^(.*)$"
         },
         "techRequires": {
-          "$ref": "m3-requirements.schema.json#/definitions/logicalRequirements",
+          "$ref": "mzm-requirements.schema.json#/definitions/logicalRequirements",
           "title": "Tech Requirements",
           "description": "Dependent tech required for this tech."
         },
         "otherRequires": {
-          "$ref": "m3-requirements.schema.json#/definitions/logicalRequirements",
+          "$ref": "mzm-requirements.schema.json#/definitions/logicalRequirements",
           "title": "Other Requirements",
           "description": "Other requirements to perform this tech, such as items or ammo."
         },
         "note": {
-          "$ref": "m3-note.schema.json#/definitions/note"
+          "$ref": "mzm-note.schema.json#/definitions/note"
         },
         "detailNote": {
-          "$ref": "m3-note.schema.json#/definitions/detailNote"
+          "$ref": "mzm-note.schema.json#/definitions/detailNote"
         },
         "devNote": {
-          "$ref": "m3-note.schema.json#/definitions/devNote"
+          "$ref": "mzm-note.schema.json#/definitions/devNote"
         },
         "extensionTechs": {
           "type": "array",
@@ -83,7 +83,7 @@
           },
           "techs": {
             "type": "array",
-            "title": "Super Metroid Techs",
+            "title": "Metroid: Zero Mission Techs",
             "description": "An array of techs, each representing an in-game technique and the requirements for performing it. Any such technique could feasibly be turned off for randomizer logic.",
             "items": {
               "$ref": "#/definitions/tech"

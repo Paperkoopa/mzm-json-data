@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-room.schema.json",
+  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/mzm-room.schema.json",
   "definitions": {
     "runway": {
       "type": "object",
@@ -618,17 +618,17 @@
                         "default": "any"
                       },
                       "requires": {
-                        "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+                        "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
                         "description": "Logical requirements specific to using this platform geometry."
                       },
                       "note": {
-                        "$ref" : "m3-note.schema.json#/definitions/note"
+                        "$ref" : "mzm-note.schema.json#/definitions/note"
                       },
                       "detailNote": {
-                        "$ref" : "m3-note.schema.json#/definitions/detailNote"
+                        "$ref" : "mzm-note.schema.json#/definitions/detailNote"
                       },
                       "devNote": {
-                        "$ref" : "m3-note.schema.json#/definitions/devNote"
+                        "$ref" : "mzm-note.schema.json#/definitions/devNote"
                       }
                     }
                   }
@@ -671,7 +671,7 @@
           "description": "If true, indicates that this strat must start with shinecharge frames remaining from an earlier strat."
         },
         "requires": {
-          "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+          "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
           "title": "Strat Requirements",
           "description": "Equipment, tech, and flag requirements to execute this strat."
         },
@@ -782,9 +782,31 @@
                 "position": {
                   "type": "string",
                   "description": "Possible positions in the doorway while exiting.",
-                  "enum": ["top", "bottom"]
+                  "enum": ["top", "middle", "bottom"]
                 }
               }
+            },
+            "leaveWithBallSpark": {
+              "type": "object",
+              "title": "Leave With Ball Spark",
+              "description": "Represents that Samus can leave through this door with a ballspark.",
+              "required": [],
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "string",
+                  "description": "Possible positions in the doorway while exiting.",
+                  "enum": ["top", "upppermiddle", "lowermiddle", "bottom"]
+                }
+              }
+            },
+            "leaveWithSpeedBall": {
+              "type": "object",
+              "title": "Leave With Speed Ball",
+              "description": "Represents that Samus can leave through this door with a speed ball.",
+              "required": [],
+              "additionalProperties": false,
+              "properties": {}
             },
             "leaveSpinning": {
               "type": "object",
@@ -1062,10 +1084,10 @@
                         }
                       },
                       "note": {
-                        "$ref" : "m3-note.schema.json#/definitions/note"
+                        "$ref" : "mzm-note.schema.json#/definitions/note"
                       },
                       "devNote": {
-                        "$ref" : "m3-note.schema.json#/definitions/devNote"
+                        "$ref" : "mzm-note.schema.json#/definitions/devNote"
                       }
                     }
                   }
@@ -1195,7 +1217,7 @@
                 "description": "Types of doors which can be unlocked as part of this strat, with the requirements given in this object."
               },
               "requires": {
-                "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+                "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
                 "description": "Logical requirements needed to unlock this door if it is of a matching type."
               },
               "useImplicitRequires": {
@@ -1204,10 +1226,10 @@
                 "description": "Whether standard requirements should be implicitly appended to the `requires`."
               },
               "note": {
-                "$ref" : "m3-note.schema.json#/definitions/note"
+                "$ref" : "mzm-note.schema.json#/definitions/note"
               },
               "devNote": {
-                "$ref" : "m3-note.schema.json#/definitions/devNote"
+                "$ref" : "mzm-note.schema.json#/definitions/devNote"
               }
             }
           }
@@ -1308,7 +1330,7 @@
                 "description": "Indicates a node at which Samus ends up when this failure happens."
               },
               "cost": {
-                "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+                "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
                 "title": "Failure Cost",
                 "description": "Cost of having this failure happen. This is represented as logical requirements, but only resource requirements make sense - not items or techs."
               },
@@ -1318,22 +1340,22 @@
                 "description": "Indicates whether this failure causes a softlock. If missing, this should be viewed as false."
               },
               "note": {
-                "$ref" : "m3-note.schema.json#/definitions/note"
+                "$ref" : "mzm-note.schema.json#/definitions/note"
               },
               "devNote": {
-                "$ref" : "m3-note.schema.json#/definitions/devNote"
+                "$ref" : "mzm-note.schema.json#/definitions/devNote"
               }
             }
           }
         },
         "note": {
-          "$ref" : "m3-note.schema.json#/definitions/note"
+          "$ref" : "mzm-note.schema.json#/definitions/note"
         },
         "detailNote": {
-          "$ref" : "m3-note.schema.json#/definitions/detailNote"
+          "$ref" : "mzm-note.schema.json#/definitions/detailNote"
         },
         "devNote": {
-          "$ref" : "m3-note.schema.json#/definitions/devNote"
+          "$ref" : "mzm-note.schema.json#/definitions/devNote"
         }
       }
     },
@@ -1359,7 +1381,7 @@
   },
   "type": "object",
   "additionalProperties": false,
-  "title": "Super Metroid Room Schema",
+  "title": "Metroid: Zero Mission Room Schema",
   "required": [
     "$schema",
     "id",
@@ -1657,10 +1679,10 @@
                   }
                 },
                 "note": {
-                  "$ref" : "m3-note.schema.json#/definitions/note"
+                  "$ref" : "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref" : "m3-note.schema.json#/definitions/devNote"
+                  "$ref" : "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }
@@ -1731,7 +1753,7 @@
                   "pattern": "^(.*)$"
                 },
                 "lock": {
-                  "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+                  "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
                   "title": "Lock Requirements",
                   "description": "Equipment, tech, and flag requirements for this node to be locked"
                 },
@@ -1748,10 +1770,10 @@
                   "description": "A list of flags that are activated by unlocking with this lock."
                 },
                 "note": {
-                  "$ref" : "m3-note.schema.json#/definitions/note"
+                  "$ref" : "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref" : "m3-note.schema.json#/definitions/devNote"
+                  "$ref" : "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }
@@ -1849,10 +1871,10 @@
             }
           },
           "note": {
-            "$ref" : "m3-note.schema.json#/definitions/note"
+            "$ref" : "mzm-note.schema.json#/definitions/note"
           },
           "devNote": {
-            "$ref" : "m3-note.schema.json#/definitions/devNote"
+            "$ref" : "mzm-note.schema.json#/definitions/devNote"
           }
         }
       }
@@ -1903,10 +1925,10 @@
             "pattern": "^(.*)$"
           },
           "note": {
-            "$ref" : "m3-note.schema.json#/definitions/note"
+            "$ref" : "mzm-note.schema.json#/definitions/note"
           },
           "devNote": {
-            "$ref" : "m3-note.schema.json#/definitions/devNote"
+            "$ref" : "mzm-note.schema.json#/definitions/devNote"
           }
         }
       }
@@ -1997,20 +2019,20 @@
             ]
           },
           "spawn": {
-            "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+            "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
             "title": "Spawn Requirements",
             "description": "Equipment, tech, and flag requirements for this enemy to spawn. If null, enemy can spawn from game start."
           },
           "stopSpawn": {
-            "$ref" : "m3-requirements.schema.json#/definitions/logicalRequirements",
+            "$ref" : "mzm-requirements.schema.json#/definitions/logicalRequirements",
             "title": "Stop Spawning Requirements",
             "description": "Equipment, tech, and flag requirements for this enemy to stop spawning. If null, enemy can always spawn once its spawn requirements have been met."
           },
           "note": {
-            "$ref" : "m3-note.schema.json#/definitions/note"
+            "$ref" : "mzm-note.schema.json#/definitions/note"
           },
           "devNote": {
-            "$ref" : "m3-note.schema.json#/definitions/devNote"
+            "$ref" : "mzm-note.schema.json#/definitions/devNote"
           }
         }
       }
@@ -2057,10 +2079,10 @@
                   ]
                 },
                 "note": {
-                  "$ref" : "m3-note.schema.json#/definitions/note"
+                  "$ref" : "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref" : "m3-note.schema.json#/definitions/devNote"
+                  "$ref" : "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }
@@ -2120,7 +2142,7 @@
             }
           },
           "devNote": {
-            "$ref" : "m3-note.schema.json#/definitions/devNote"
+            "$ref" : "mzm-note.schema.json#/definitions/devNote"
           }
         }
       }
@@ -2136,10 +2158,10 @@
       "description": "Identifier for the next notable ID to be sequentially assigned within the room."
     },
     "note": {
-      "$ref" : "m3-note.schema.json#/definitions/note"
+      "$ref" : "mzm-note.schema.json#/definitions/note"
     },
     "devNote": {
-      "$ref" : "m3-note.schema.json#/definitions/devNote"
+      "$ref" : "mzm-note.schema.json#/definitions/devNote"
     }
   }
 }

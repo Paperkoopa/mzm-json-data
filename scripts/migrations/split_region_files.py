@@ -6,7 +6,7 @@ import format_json
 
 def restructure_room(room_json):
     new_room_json = {
-        "$schema": "../../../schema/m3-room.schema.json",
+        "$schema": "../../../schema/mzm-room.schema.json",
         **copy.deepcopy(room_json)
     }
     strat_list = []
@@ -26,7 +26,7 @@ def restructure_room(room_json):
 
 for path in sorted(Path("../region/").glob("**/*.json")):
     region_json = json.load(path.open("r"))
-    if region_json.get("$schema") != "../../schema/m3-region.schema.json":
+    if region_json.get("$schema") != "../../schema/mzm-region.schema.json":
         continue
 
     print("Processing", path)

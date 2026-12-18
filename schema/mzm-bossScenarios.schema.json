@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-bossScenarios.schema.json",
+  "$id": "https://raw.githubusercontent.com/Paperkoopa/mzm-json-data/master/schema/mzm-bossScenarios.schema.json",
   "type": "object",
-  "title": "Super Metroid Boss Scenario Schema",
+  "title": "Metroid: Zero Mission Boss Scenario Schema",
   "description": "A list of boss fight scenarios, which can each be resolved into an energy requirement",
   "properties": {
     "$schema": {
@@ -62,7 +62,7 @@
             }
           },
           "requires": {
-            "$ref": "m3-requirements.schema.json#/definitions/logicalRequirements",
+            "$ref": "mzm-requirements.schema.json#/definitions/logicalRequirements",
             "title": "Scenario Requirements",
             "description": "Equipment, tech, and flag requirements for this boss scenario to even be possible"
           },
@@ -103,15 +103,15 @@
                   "description": "An amount of percentage points by which the damage window is widened if the requirements are met"
                 },
                 "requires": {
-                  "$ref": "m3-requirements.schema.json#/definitions/logicalRequirements",
+                  "$ref": "mzm-requirements.schema.json#/definitions/logicalRequirements",
                   "title": "Damage Window Requirements",
                   "description": "Equipment, tech, and flag requirements to use this damage window"
                 },
                 "note": {
-                  "$ref": "m3-note.schema.json#/definitions/note"
+                  "$ref": "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref": "m3-note.schema.json#/definitions/devNote"
+                  "$ref": "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }
@@ -149,15 +149,15 @@
                   "description": "Indicates the frequency (in frames) at which Samus is expected to be hit by the attack"
                 },
                 "avoidingRequires": {
-                  "$ref": "m3-requirements.schema.json#/definitions/logicalRequirements",
+                  "$ref": "mzm-requirements.schema.json#/definitions/logicalRequirements",
                   "title": "Avoidance Requirements",
                   "description": "Equipment, tech, and flag requirements that are needed to avoid getting hit by the attack"
                 },
                 "note": {
-                  "$ref": "m3-note.schema.json#/definitions/note"
+                  "$ref": "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref": "m3-note.schema.json#/definitions/devNote"
+                  "$ref": "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }
@@ -170,10 +170,10 @@
             "examples": [240]
           },
           "note": {
-            "$ref": "m3-note.schema.json#/definitions/note"
+            "$ref": "mzm-note.schema.json#/definitions/note"
           },
           "devNote": {
-            "$ref": "m3-note.schema.json#/definitions/devNote"
+            "$ref": "mzm-note.schema.json#/definitions/devNote"
           }
         }
       }

@@ -1,5 +1,5 @@
 # Enemies Data
-This section contains data about the enemies in Super Metroid.
+This section contains data about the enemies in Metroid: Zero Mission.
 
 ## Folder Structure
 This folder contains the [main.json](main.json) file, which contains data about all normal enemies, and [bosses/main.json](bosses/main.json), which contains data about bosses.
@@ -7,7 +7,7 @@ This folder contains the [main.json](main.json) file, which contains data about 
 Another file, [bosses/scenarios.json](bosses/scenarios.json), contains detailed data about boss fight scenarios. Those are intended to be used to create boss energy requirements based on item loadout. They are described in detail at [the boss scenarios page](bossScenarios-readme.md).
 
 ## Contents of an Enemies File
-Enemies files follow the schema defined at [/schema/m3-enemies.schema.json](../schema/m3-enemies.schema.json).
+Enemies files follow the schema defined at [/schema/mzm-enemies.schema.json](../schema/mzm-enemies.schema.json).
 
 Each enemy file is an array of Enemies, and includes data about its weaknesses, immunities, damage and health, drop table, and more.
 

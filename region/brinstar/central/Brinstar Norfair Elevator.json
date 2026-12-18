@@ -59,7 +59,6 @@
   ],
   "strats": [
     {
-      "id": 1,
       "link": [1, 1],
       "name": "Leave with Runway",
       "requires": [],
@@ -69,7 +68,18 @@
           "openEnd": 0
         }
       }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "position": "lowermiddle"
+        }
+      }
     }
   ],
-  "notables": []
+  "notables": [],
+  "nextStratId": 1
 }

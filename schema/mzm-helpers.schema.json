@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/vg-json-data/sm-json-data/master/schema/m3-helpers.schema.json",
+  "$id": "https://raw.githubusercontent.com/Paperkoopa/mzm-json-data/master/schema/mzm-helpers.schema.json",
   "type": "object",
-  "title": "Super Metroid Helper Schema",
+  "title": "Metroid: Zero Mission Helper Schema",
   "additionalProperties": false,
   "properties": {
     "$schema": {
@@ -12,7 +12,7 @@
     },
     "helperCategories": {
       "type": "array",
-      "title": "Super Metroid Helper Categories",
+      "title": "Metroid: Zero Mission Helper Categories",
       "description": "An array of 'helper' categories",
       "items": {
         "type": "object",
@@ -35,7 +35,7 @@
           },
           "helpers": {
             "type": "array",
-            "title": "Super Metroid Helpers",
+            "title": "Metroid: Zero Mission Helpers",
             "description": "An array of 'helper methods', describing the requirements for performing general actions",
             "items": {
               "type": "object",
@@ -51,15 +51,15 @@
                   "pattern": "^(.*)$"
                 },
                 "requires": {
-                  "$ref": "m3-requirements.schema.json#/definitions/logicalRequirements",
+                  "$ref": "mzm-requirements.schema.json#/definitions/logicalRequirements",
                   "title": "Helper Requirements",
                   "description": "Equipment, tech, and flag requirements to perform this helper"
                 },
                 "note": {
-                  "$ref": "m3-note.schema.json#/definitions/note"
+                  "$ref": "mzm-note.schema.json#/definitions/note"
                 },
                 "devNote": {
-                  "$ref": "m3-note.schema.json#/definitions/devNote"
+                  "$ref": "mzm-note.schema.json#/definitions/devNote"
                 }
               }
             }

@@ -1,6 +1,6 @@
 # Tool to auto-format all the JSON files in a standard way.
 #
-# To use, run "python autoformat.py" from a working directory of "sm-json-data/scripts".
+# To use, run "python autoformat.py" from a working directory of "mzm-json-data/scripts".
 
 import json
 from pathlib import Path
@@ -17,8 +17,8 @@ for path_str in sorted(Path("../schema/").glob("**/*.schema.json")):
     resource_list.append((path.name, resource))
 
 registry = Registry().with_resources(resource_list).crawl()
-room_schema = registry.contents("m3-room.schema.json")
-room_resolver = registry.resolver("m3-room.schema.json")
+room_schema = registry.contents("mzm-room.schema.json")
+room_resolver = registry.resolver("mzm-room.schema.json")
 
 for path in sorted(Path("../").glob("**/*.json")):
     print("Processing", path)

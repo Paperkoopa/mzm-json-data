@@ -66,7 +66,7 @@ if not schema_path.exists():
 for path in sorted(region_path.glob("**/*.json")):
     room_json = json.load(path.open("r"))
     schema = room_json.get("$schema")
-    if schema is None or schema.split("/")[-1] != "m3-room.schema.json":
+    if schema is None or schema.split("/")[-1] != "mzm-room.schema.json":
         continue
     print("Processing", path)
     remap_values(

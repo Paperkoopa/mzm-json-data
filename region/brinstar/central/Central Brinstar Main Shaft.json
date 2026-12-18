@@ -19,7 +19,7 @@
     [1]
   ],
   "nodes": [
-      {
+    {
       "id": 1,
       "name": "Top Right Door",
       "nodeType": "door",
@@ -361,5 +361,6 @@
       "requires": [],
       "devNote": "TODO: Check if comeInSpeedballing implies speedbooster, hi-jump and morph ball automatically"
     }
-  ]
+  ],
+  "nextStratId": 1
 }

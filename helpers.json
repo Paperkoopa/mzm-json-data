@@ -1,0 +1,478 @@
+{
+  "$schema": "./schema/mzm-helpers.schema.json",
+  "helperCategories": [
+    {
+      "name": "Randomizer Dependent",
+      "description": "Common parameters that may be changed based on the randomizer implementation or settings.",
+      "helpers": [
+        {
+          "name": "h_heatProof",
+          "requires": [
+            {"or": [
+              "Varia",
+              "Gravity"
+            ]}
+          ],
+          "devNote": "In the original game either suit provides full immunity, but many randomizers reduce Gravity's resistance."
+        },
+        {
+          "name": "h_heatResistant",
+          "requires": [
+            {"or": [
+              "Varia",
+              "Gravity"
+            ]}
+          ],
+          "devNote": [
+            "Half to full heat reduction.",
+            "If a randomizer wants to reduce the heat resistance of Gravity to less than 50%, they will need to double check everywhere this is used."
+          ]
+        },
+        {
+          "name": "h_lavaProof",
+          "requires": [
+            "Gravity"
+          ],
+          "devNote": "In the original game Gravity provides full immunity, but some randomizers also require Varia."
+        },
+        {
+          "name": "h_partialEnemyDamageReduction",
+          "requires": [
+            {"or": [
+              "Varia",
+              "Gravity"
+            ]}
+          ],
+          "note": [
+            "Suit requirements in order to have at least 20% damage reduction from enemies."
+          ],
+          "devNote": [
+            "In the vanilla game, Varia provides 20% damage reduction and Gravity without Varia provides 30%, but some randomizer may change this."
+          ]
+        },
+        {
+          "name": "h_fullEnemyDamageReduction",
+          "requires": [
+              "Varia",
+              "Gravity"
+          ],
+          "note": ["Suit requirements in order to have 50% damage reduction from enemies."],
+          "devNote": [
+            "In the vanilla game, Varia provides 20% damage reduction and Gravity without Varia provides 30%. Together they stack for 50%, but some randomizer may change this."
+          ]
+        },
+        {
+          "name": "h_partialSpikeDamageReduction",
+          "requires": [
+            {"or": [
+              "Varia",
+              "Gravity"
+            ]}
+          ],
+          "note": [
+            "Suit requirements in order to have at least 50% damage reduction from spikes, thorns, and electricity."
+          ],
+          "devNote": [
+            "In the vanilla game, Varia provides 20% damage reduction and Gravity without Varia provides 30%. Together they stack for 50%, but some randomizer may change this."
+          ]
+        },
+        {
+          "name": "h_allItemsSpawned",
+          "requires": [
+            "never"
+          ],
+          "devNote": [
+            "In the original game, some items don't spawn until certain conditions are met.",
+            "These may be unintuitive to players, so randomizers may want to instead spawn all items at all times, which can be done by removing the 'never' in this helper.",
+            "Seven of the eight items in Wrecked Ship only spawn if Phantoon is defeated.",
+            "The item in 230 Missile Room, and the Power Bomb in the Morph Ball Room only spawn if Zebes is awake.",
+            "The item in the Pit Room only spawns if both Morph and Missiles have been collected.",
+            "In addition, in the original game, Morph will no longer spawn if Zebes is awake; this bug is considered never valuable and the data lists it as always spawned regardless of this helper."
+          ]
+        },
+        {
+          "name": "h_EverestMorphTunnelExpanded",
+          "requires": [
+            "never"
+          ],
+          "devNote": [
+            "In order to be able to randomize the connection of the Everest/Main Street morph tunnel, the doorway needs to be expanded to a normal doorway height.",
+            "Without being expanded, Samus will get stuck in the wall upon entry unless she enters morphed at the bottom of the transition.",
+            "This is not done in vanilla, so this is 'never' by default."
+          ]
+        },
+        {
+          "name": "h_toggleableItems",
+          "requires": [],
+          "devNote": [
+            "In Vanilla, equipment cannot be disabled in the start menu.",
+            "It's a common patch to let the player toggle them at will.",
+            "This can make certain tricks easier (like disabling Hi-Jump for extra leniency at Ridley Speed Jump from 3 frames to 7 frames).",
+            "TODO: Check if we need this, clarify",
+            "Currently, this project does not support the vanilla equipment screen. To add this would require checking all places where canDisableEquipment is used,",
+            "as well as defining all places where Samus may be expected to damage down by disabling heat protection."
+          ]
+        },
+        {
+          "name": "h_bypassMotherBrainRoom",
+          "requires": [],
+          "devNote": [
+            "This helper is required on strats that completely bypass the right side of Mother Brain Room.",
+            "For example, in Map Rando these would allow initiating the Mother Brain fight without first completing the objectives."
+          ]
+        },
+        {
+          "name": "h_equipmentScreenCycleFrames",
+          "requires": [
+            {"cycleFrames": 300}
+          ],
+          "note": [
+            "This represents the amount of time that could be required in the pause menu to equip or unequip items."
+          ],
+          "devNote": [
+            "This is not perfectly precise as the time spent in the pause menu can vary,",
+            "depending on which items are collected and which items are being equipped or unequipped.",
+            "It is intended as a typical value for common actions such as performing a Gravity jump or mid-air Spring Ball jump.",
+            "TODO"
+          ]
+        },
+        {
+          "name": "h_doubleEquipmentScreenCycleFrames",
+          "requires": [
+            "h_equipmentScreenCycleFrames",
+            "h_equipmentScreenCycleFrames"
+          ]
+        },
+        {
+          "name": "h_speedButSlow",
+          "requires": [
+            "never"
+          ],
+          "note": [
+            "Represents having Speed Booster collected but not being able to use it to gain high dash speed.",
+            "This is not applicable to the vanilla game but is included to help support modified Speed Booster items in randomizers."
+          ]
+        },
+        {
+          "name": "h_enemyDrops",
+          "requires": [],
+          "note": [
+            "Represents enemy drops being expected. This is intended to be a temporary fix until the enemy drops are documented properly.",
+            "This is included to help locate the strats that need the drops modeled properly and in case drops are removed by randomizer settings."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Leniency",
+      "description": "Helpers with built in leniency where extra Energy or Ammo are used in a failure.",
+      "helpers": [
+        {
+          "name": "h_openZebetitesLeniency",
+          "requires": [
+            {"or": [
+              "canDodgeWhileShooting",
+              {"ammo": {"type": "Missile", "count": 9}},
+              {"ammo": {"type": "Super", "count": 2}}
+            ]}
+          ],
+          "devNote": "Zebetites have 140 health and heal 20 health every 0.5 seconds (every 1 second on easy mode). Missiles deal 20, Supers deal 100."
+        },
+        {
+          "name": "h_IBJFromThorns",
+          "requires": [
+            "canUseIFrames",
+            "canJumpIntoIBJ",
+            {"thornHits": 1},
+            {"or": [
+              "canTrickyJump",
+              {"thornHits": 3}
+            ]}
+          ]
+        },
+        {
+          "name": "h_IBJFromSpikes",
+          "requires": [
+            "canUseIFrames",
+            "canJumpIntoIBJ",
+            {"spikeHits": 1},
+            {"or": [
+              "canTrickyJump",
+              {"spikeHits": 3}
+            ]}
+          ]
+        },
+        {
+          "name": "h_heatedIBJFromSpikes",
+          "requires": [
+            "canUseIFrames",
+            "canJumpIntoIBJ",
+            {"spikeHits": 1},
+            {"heatFrames": 100},
+            {"or": [
+              "canTrickyJump",
+              {"and": [
+                {"spikeHits": 3},
+                {"heatFrames": 300}
+              ]}
+            ]}
+          ]
+        },
+        {
+          "name": "h_heatedSpringwall",
+          "requires": [
+            "canSpringwall",
+            {"or": [
+              "canTrickyJump",
+              {"heatFrames": 500}
+            ]}
+          ],
+          "devNote": "2 extra attempts for leniency."
+        }
+      ]
+    },
+    {
+      "name": "Door Unlocks",
+      "description": "Ammo requirements needed to unlock different door types.",
+      "helpers": [
+        {
+          "name": "h_openRedDoor",
+          "requires": [
+            {"or": [
+              {"ammo": {"type": "Missile", "count": 1}},
+              {"ammo": {"type": "Super", "count": 1}}
+            ]}
+          ]
+        },
+        {
+          "name": "h_openGreenDoor",
+          "requires": [
+            {"ammo": {"type": "Super", "count": 1}}
+          ]
+        },
+        {
+          "name": "h_openYellowDoor",
+          "requires": [
+            "h_usePowerBomb"
+          ]
+        },
+        {
+          "name": "h_openEyeDoor",
+          "requires": [
+            {"or": [
+              {"ammo": {"type": "Missile", "count": 3}},
+              {"ammo": {"type": "Super", "count": 1}}
+            ]}
+          ],
+          "devNote": "The Kraid eye door only requires a single missile, but the door behind it is red, so this way is fine."
+        }
+      ]
+    },
+    {
+      "name": "General",
+      "description": "Standard helpers used to simplify the game logic.",
+      "helpers": [
+        {
+          "name": "h_navigateHeatRooms",
+          "requires": [
+            {"or": [
+              "h_heatProof",
+              "canHeatRun"
+            ]}
+          ],
+          "devNote": [
+            "This helper is deprecated, as these requirements are now implicitly included in heatFrame requirements."
+          ]
+        },
+        {
+          "name": "h_navigateUnderwater",
+          "requires": [
+            {"or": [
+              "Gravity",
+              "canSuitlessMaridia"
+            ]}
+          ]
+        },
+        {
+          "name": "h_useMorphBombs",
+          "requires": [
+            "Morph",
+            "Bombs"
+          ]
+        },
+        {
+          "name": "h_usePowerBomb",
+          "requires": [
+            "Morph",
+            {"ammo": {"type": "PowerBomb", "count": 1}}
+          ]
+        },
+        {
+          "name": "h_bombThings",
+          "requires": [
+            "Morph",
+            {"or": [
+              "Bombs",
+              {"ammo": {"type": "PowerBomb", "count": 1}}
+            ]}
+          ]
+        },
+        {
+          "name": "h_destroyBombBlocks",
+          "requires": [
+            {"or": [
+              "h_bombThings",
+              "ScrewAttack",
+              "canHorizontalShinespark"
+            ]}
+          ]
+        },
+        {
+          "name": "h_destroyChainBombBlocks",
+          "requires": [
+            "Morph",
+            {"or": [
+              "Bombs",
+              {"ammo": {"type": "PowerBomb", "count": 2}}
+            ]}
+          ],
+          "note": [
+            "Power Bombs work for most chain bomb blocks, but depending on the bomb's location, the chain might malfunction and only parts would be destroyed",
+            "requiring multiple bombs."
+          ]
+        },
+        {
+          "name": "h_preciseChainBombBlocks",
+          "requires": [
+            "h_bombThings"
+          ],
+          "note": [
+            "By knowing somewhat precise locations to drop the Power Bombs (often a margin of multiple blocks), a single Power Bomb can be enough to clear long chains."
+          ]
+        },
+        {
+          "name": "h_additionalBomb",
+          "requires": [
+            {"or": [
+              "Bombs",
+              {"ammo": {"type": "PowerBomb", "count": 1}}
+            ]}
+          ],
+          "devNote": "TODO: TBD if we need this"
+        },
+        {
+          "name": "h_hasBeamUpgrade",
+          "requires": [
+            {"or": [
+              "Charge",
+              "Long",
+              "Ice",
+              "Wave",
+              "Plasma"
+            ]}
+          ]
+        },
+        {
+          "name": "h_shinechargeMaxRunway",
+          "requires": [
+            {"canShineCharge": {"usedTiles": 45, "openEnd": 1}}
+          ]
+        },
+        {
+          "name": "h_openZebetites",
+          "requires": [
+            {"or": [
+              {"ammo": {"type": "Missile", "count": 8}},
+              {"ammo": {"type": "Super", "count": 2}},
+              {"and": [
+                {"ammo": {"type": "Missile", "count": 2}},
+                {"ammo": {"type": "Super", "count": 1}}
+              ]}
+            ]},
+            "h_openZebetitesLeniency"
+          ],
+          "devNote": ["Technically all of the strats that use missiles can be done with 1 fewer missile. It requires fairly precise timing and dodging to open it fast enough.",
+            "Zebetites have 140 health and heal 20 health every 0.5 seconds (every 1 second on easy mode). Missiles deal 20, Supers deal 100."
+          ]
+        },
+        {
+          "name": "h_breakMotherBrainGlass",
+          "requires": [
+            {"or": [
+              {"ammo": {"type": "Missile", "count": 20}},
+              {"ammo": {"type": "Super", "count": 4}}
+            ]},
+            {"or": [
+              {"ammo": {"type": "Missile", "count": 5}},
+              {"ammo": {"type": "Super", "count": 5}}
+            ]}
+          ],
+          "devNote": "The glass has 4000 health."
+        },
+        {
+          "name": "h_ZebesNotAwake",
+          "requires": [
+            "canAwakenZebes",
+            {"not": "f_ZebesAwake"},
+            "canRiskPermanentLossOfAccess"
+          ]
+        },
+        {
+          "name": "h_frozenEnemyRunway",
+          "requires": [
+            "canEnemyExtendRunway",
+            "canTrickyUseFrozenEnemies"
+          ]
+        },
+        {
+          "name": "h_trickyFrozenEnemyRunway",
+          "requires": [
+            "canTrickyEnemyExtendRunway",
+            "canTrickyUseFrozenEnemies"
+          ]
+        },
+        {
+          "name": "h_midAirShootUp",
+          "requires": [
+            {"or": [
+              {"noFlashSuit": {}},
+              {"and": [
+                "Morph",
+                "canComplexCarryFlashSuit"
+              ]}
+            ]}
+          ],
+          "devNote": [
+            "This represents needing to shoot up or diagonal up in mid-air, which will consume a flash suit.",
+            "A mid-air morph and unmorph avoids losing the flash suit."
+          ]
+        },
+        {
+          "name": "h_runOverRespawningEnemies",
+          "requires": [
+            "canCarefulJump",
+            {"or": [
+              "h_enemyDrops",
+              "Wave"
+            ]}
+          ],
+          "devNote": "canCarefulJump is used to represent leaving the enemy drops, which isn't a propper fit, but it is a tech with a similar difficulty."
+        },
+        {
+          "name": "h_speedJump",
+          "requires": [
+            "SpeedBooster"
+          ],
+          "note": [
+            "This represents using the speed from Speed Booster to jump or to run off of a ledge."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Deprecated",
+      "description": "These helpers are to be removed soon.",
+      "helpers": []
+    }
+  ]
+}

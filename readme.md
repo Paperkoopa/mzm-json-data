@@ -1,15 +1,12 @@
 # sm-json-data
 ## Aim of the Project
 
-This project intends to represent Super Metroid's layout and navigation in a format that is handy for software to read and interpret. 
-The aim is for it to useful for a wide variety of Super Metroid projects. Currently it is used by the following projects:
-
-- [Map Rando](https://maprando.com), as the basis for its item placement logic.
-- Total's quad-crossover randomizer (Zelda 1, Metroid 1, Link to the Past, and Super Metroid), currently in development.
+This project intends to represent Metroid: Zero Mission's layout and navigation in a format that is handy for software to read and interpret. 
+The aim is for it to useful for a wide variety of Metroid: Zero Mission projects.
 
 ## Project Structure
 
-This project's representation of Super Metroid is split-up between different folders, each with their own data. Here's a breakdown:
+This project's representation of Metroid: Zero Mission is split-up between different folders, each with their own data. Here's a breakdown:
 
 ### Regions
 

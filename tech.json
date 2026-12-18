@@ -1,5 +1,5 @@
 {
-  "$schema": "./schema/m3-tech.schema.json",
+  "$schema": "./schema/mzm-tech.schema.json",
   "techCategories": [
     {
       "name": "General",
@@ -352,116 +352,6 @@
       "description": "General movement tech, excluding jumps that have their own category.",
       "techs": [
         {
-          "id": 21,
-          "name": "canDownGrab",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": "The ability to aim down to reduce Samus' hitbox to reach higher ledges. Commonly paired with a Crouch Jump."
-        },
-        {
-          "id": 22,
-          "name": "canDownBack",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": "Holding the direction buttons down and then also backwards in order to move forwards, while in the correct falling state."
-        },
-        {
-          "id": 23,
-          "name": "canStopOnADime",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": [
-            "Holding the angle up or angle down buttons when no directional inputs are held will completely stop Samus in place.",
-            "This is used to enter elevators instantly, but can also be used to avoid being carried into some rooms by momentum."
-          ]
-        },
-        {
-          "id": 24,
-          "name": "canMoonwalk",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": "This is an option that can be turned on in the special setting mode after selecting a save file. It is required for some tech.",
-          "extensionTechs": [
-            {
-              "id": 25,
-              "name": "canMoonfall",
-              "techRequires": [
-                "canMoonwalk"
-              ],
-              "otherRequires": [],
-              "note": "Jumping off a ledge while moonwalking to fall with an uncapped speed.",
-              "extensionTechs": [
-                {
-                  "id": 26,
-                  "name": "canMoondance",
-                  "techRequires": [
-                    "canMoonfall",
-                    "canBePatient"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to perform moonfalls a substantial number of times (176) in a row in order to sink through a solid floor.",
-                    "Moondancing requires becoming partially trapped so that the moonfall ends in a crouch state where pressing forward returns Samus to a stand without losing the built up vertical speed.",
-                    "Samus can become trapped inside of solid tiles or frozen enemies for the purposes of moondancing.",
-                    "This tech assumes the enemy can be frozen again without it being killed and without a frame perfect refreeze.",
-                    "The moondance speed value setup area does not necessarily need to be the same as where the clip is performed.",
-                    "But the speed will be reset if Samus falls, jumps, stands up with the Up button, or takes damage.",
-                    "In some situations it is important to stop one moonfall before clipping into the floor, at 175 moonfalls.",
-                    "The solid floor can be many tiles below Samus in which case it may also be necessary to change Samus' hitbox while falling.",
-                    "After 175 moonfalls, Samus' stored vertical speed is $FFE6.F400, while after 176, it is $FFE6.D800."
-                  ],
-                  "extensionTechs": [
-                    {
-                      "id": 27,
-                      "name": "canExtendedMoondance",
-                      "techRequires": [
-                        "canMoondance",
-                        "canBeVeryPatient",
-                        "canCount"
-                      ],
-                      "otherRequires": [
-                        "Grapple"
-                      ],
-                      "note": [
-                        "Continue the moondance an additional 146 times to clip an additional tile into the floor when clipping.",
-                        "Every moonfall will clip Samus 1 tile into the ground and Grapple must be used to return to a standing position.",
-                        "A frozen enemy will need to be repositioned to a lower height at the point when Samus begins clipping into the floor with every moonfall.",
-                        "The final clip may involve clipping into a floor, and from there moonfall clipping again to sink through a total of up to 4 solid tiles.",
-                        "After 145 additional moonfalls, Samus' stored vertical speed is $FFD6.FC00, while after 146, it is $FFD6.E000."
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": 28,
-                  "name": "canEnemyStuckMoonfall",
-                  "techRequires": [
-                    "canMoonfall"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to use two enemies spaced the appropriate vertical distance apart so that Samus can Moonfall and become 'trapped' between them.",
-                    "The uncapped fall speed will continue increasing while 'trapped'.",
-                    "After enough time has passed, Samus can escape with enough fall speed to clip through a solid floor tile.",
-                    "It may be necessary to change Samus' hitbox while falling to clip through the solid tile.",
-                    "This is most commonly performed with the help of Ice Beam but can work with non damaging enemies such as snails."
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": 29,
-          "name": "canFreeFallClip",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": [
-            "The ability to fall with enough speed to clip through solid tiles without a normalized setup.",
-            "This can be initiated with either a Moonfall or a Grapple bounce."
-          ]
-        },
-        {
           "id": 30,
           "name": "canResetFallSpeed",
           "techRequires": [],
@@ -493,180 +383,7 @@
               "note": [
                 "The ability to enter Morph Ball while in the air, where the vertical space or time in which Samus needs to morph is moderately constrained.",
                 "There can be an expectation to Morph quickly as well, usually following a jump from the ground.",
-                "In air physics this includes jumping and morphing in a 4 tile high space, into a morph tunnel that is not at the top of that space.",
-                "In water physics this includes jumping and morphing in a 3 tile high space (Samus takes up 2.625 tiles when standing)."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 33,
-                  "name": "canWallJumpInstantMorph",
-                  "techRequires": [
-                    "canMidAirMorph",
-                    "canWallJump"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to mid-air morph immediately out of a wall jump.",
-                    "After the wall jump, continue holding jump in order to only need to press down a single time to morph.",
-                    "This is typically used in places where the morph neededs to be done quickly in order to have relatively precise positioning."
-                  ],
-                  "extensionTechs": [
-                    {
-                      "id": 34,
-                      "name": "can3HighWallMidAirMorph",
-                      "techRequires": [
-                        "canPreciseWallJump",
-                        "canWallJumpInstantMorph",
-                        "canDisableEquipment"
-                      ],
-                      "otherRequires": [],
-                      "note": [
-                        "Getting up into a morph passage from a 3-tile-high space by mid-air morphing off of a wall jump. This is easier from an opposite wall.",
-                        "After the wall jump, continue holding jump in order to only need to press down a single time to morph."
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": 35,
-                  "name": "can4HighMidAirMorph",
-                  "techRequires": [
-                    "canMidAirMorph",
-                    "canDisableEquipment"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "A mid-air morph that has to be done in a 4-tile-high space, into a morph tunnel at the top of the space.",
-                    "It's a lot more precise than with more room. Turn off HiJump before attempting this.",
-                    "Most applications of this tech are in places where wall jump instant morphing is not possible."
-                  ],
-                  "extensionTechs": [
-                    {
-                      "id": 196,
-                      "name": "canInsaneMidAirMorph",
-                      "techRequires": [
-                        "can4HighMidAirMorph"
-                      ],
-                      "otherRequires": [],
-                      "note": ["Performing a mid-air morph exceptionally quickly or precisely."]
-                    }
-                  ]
-                },
-                {
-                  "id": 36,
-                  "name": "canRJump",
-                  "techRequires": [
-                    "canMidAirMorph",
-                    "canDisableEquipment"
-                  ],
-                  "otherRequires": [
-                    {"or": [
-                      {"noFlashSuit": {}},
-                      "canTrickyCarryFlashSuit"
-                    ]}
-                  ],
-                  "note": [
-                    "Performing a tight mid-air morph with the help of an angle-crouch jump and/or a pause buffer.",
-                    "This allows mid-air morphing in a 3-tile-high space in air physics, or a 2-tile-high space in water physics.",
-                    "\"R\" refers to holding an angle button while jumping from a crouch,",
-                    "to negate the vertical boost that a crouch jump would otherwise give:",
-                    "1) Hold down to crouch, and continue to hold down.",
-                    "2) Additionally hold an angle button, either angle up or angle down.",
-                    "3) While crouched and holding both down and angle, pause and jump just before the pause hits (similar to a gravity jump).",
-                    "4) Release all inputs during the pause screen.",
-                    "5) During the unpause black screen, press and hold jump and diagonal down-forward."
-                  ],
-                  "detailNote": [
-                    "While unpausing, it is important to wait for the pause menu to fade out to completely black before pressing the down input,",
-                    "in order for it to register as a newly pressed input and trigger Samus to morph;",
-                    "the other inputs (jump and forward) could be pressed and held starting at any time while unpausing;",
-                    "forward can even be delayed for some time after the unpause finishes.",
-                    "In air physics there is a 3-frame window for jumping before the pause hits (in water physics it is a 4-frame window).",
-                    "With greater precision the same technique can also work without crouching:",
-                    "e.g. if carrying a flash suit it can be done with a standing angle-down jump,",
-                    "and this gives a 2-frame window for the jump (a spin jump can also work, with greater difficulty).",
-                    "Likewise, the trick can work with an angle crouch without a pause buffer:",
-                    "this gives a 3-frame window within which to both release and re-press down (a 4-frame window in water physics)."
-                  ],
-                  "devNote": [
-                    "It is also possible to morph in a 3-tile-high space (in air physics) with neither an angle-crouch nor a pause buffer:",
-                    "this requires a frame-perfect release of down 3 frames after jumping,",
-                    "followed by a frame-perfect re-press on the next frame,",
-                    "and would fall under the higher-difficulty tech canInsaneMidAirMorph.",
-                    "It could be relevant if simultaneously carrying a flash suit and a blue suit without Speed Booster."
-                  ]
-                },
-                {
-                  "id": 37,
-                  "name": "canLateralMidAirMorph",
-                  "techRequires": [
-                    "canDash",
-                    "canMidAirMorph"
-                  ],
-                  "otherRequires": [],
-                  "note": "Performing the same input as a mockball, but in mid-air, in order to maintain forward momentum while morphing in mid-air.",
-                  "extensionTechs": [
-                    {
-                      "id": 38,
-                      "name": "canSpringBallBounce",
-                      "techRequires": [
-                        "canLateralMidAirMorph",
-                        {"tech": "canSpeedyJump"}
-                      ],
-                      "otherRequires": [
-                        "SpringBall"
-                      ],
-                      "note": "Using a lateral mid-air morph to bounce off a surface with Spring Ball while retaining previous momentum.",
-                      "extensionTechs": [
-                        {
-                          "id": 39,
-                          "name": "canTrickySpringBallBounce",
-                          "techRequires": [
-                            "canSpringBallBounce"
-                          ],
-                          "otherRequires": [],
-                          "note": "Performing spring ball bounces in tricky situations, such as precisely platforming while bouncing to keep blue speed."
-                        }
-                      ]
-                    },
-                    {
-                      "id": 40,
-                      "name": "canStationaryLateralMidAirMorph",
-                      "techRequires": [
-                        {"tech": "canLateralMidAirMorph"},
-                        "canMidAirMorph"
-                      ],
-                      "otherRequires": [],
-                      "note": [
-                        "While performing a stationary vertical jump and after the first down press, Morph with down and forward being pressed on the same frame (neither before the other).",
-                        "Doing this immediately gives a noticable horizontal speed boost.",
-                        "This is most useful underwater where acceleration is slower."
-                      ]
-                    },
-                    {
-                      "id": 43,
-                      "name": "canBounceBall",
-                      "techRequires": [
-                        "canLateralMidAirMorph"
-                      ],
-                      "otherRequires": [],
-                      "note": "Using Morph to retain momentum when transitioning to water physics."
-                    },
-                    {
-                      "id": 181,
-                      "name": "canMomentumConservingMorph",
-                      "techRequires": [
-                        "canLateralMidAirMorph"
-                      ],
-                      "otherRequires": [],
-                      "note": [
-                        "Uses the uninteruptable frames of morphing or unmorphing in order to continue moving up after hitting a solid object above.",
-                        "This can be used to make it barely just past a ledge.",
-                        "The same technique can also be used to temporarily glide along a ceiling to extend a jump horizontally."
-                      ]
-                    }
-                  ]
-                }
+                "In air physics this includes jumping and morphing in a 4 tile high space, into a morph tunnel that is 1 tile off of the ground."
               ]
             }
           ]
@@ -675,10 +392,10 @@
           "id": 41,
           "name": "canMockball",
           "techRequires": [
-            "canDash",
             "canMidAirMorph"
           ],
           "otherRequires": [],
+          "devNote": "TODO Continue here"
           "note": [
             "Maintaining running speed while morphed, by holding jump and down (to crouch) during a lateral jump, then morphing as Samus hits the ground while holding jump and transition from holding down to holding forward.",
             "Sometimes referred to as a Machball."
@@ -2020,16 +1737,6 @@
       "description": "Techs that revolve around shooting.",
       "techs": [
         {
-          "id": 122,
-          "name": "canHitbox",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": [
-            "The ability to move through some enemies undamaged by timing a hit on them.",
-            "This can be done with a Plasma shot, a well timed Power Bomb explosion, or a normal shot against Metal Pirates."
-          ]
-        },
-        {
           "id": 123,
           "name": "canPseudoScrew",
           "techRequires": [],
@@ -2038,109 +1745,8 @@
           ],
           "note": [
             "The ability to spinjump with Charge beam stored.",
-            "Pseudo screw gives Samus some protection from projecitles and enemies.",
             "It will damage enemies who are vulnerable to this attack and Samus will only take damage if the enemy takes damage and is not killed."
-          ],
-          "extensionTechs": [
-            {
-              "id": 124,
-              "name": "canWallJumpWithCharge",
-              "techRequires": [
-                "canPseudoScrew",
-                "canWallJump"
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to store charge beam and continue wall jumping.",
-                "This is done by releasing the shoot button when trying to walljump, otherwise Samus will stop spinning.",
-                "This can be used to store a charge shot or to pseudo screw through enemy projectiles."
-              ]
-            }
           ]
-        },
-        {
-          "id": 125,
-          "name": "canSpecialBeamAttack",
-          "techRequires": [],
-          "otherRequires": [
-            "Charge",
-            "PowerBomb",
-            {"or": [
-              "Ice",
-              "Wave",
-              "Spazer",
-              "Plasma"
-            ]}
-          ],
-          "note": [
-            "A Special Beam Attack (SBA) is activated by equipping Charge and exactly one other beam and selecting Power Bombs.",
-            "After charging the beam, a power bomb will be consumed, and a beam specific attack will occur."
-          ],
-          "devNote": "Maybe a disableEquipment requirement should be added here at some point"
-        },
-        {
-          "id": 126,
-          "name": "canOffScreenSuperShot",
-          "techRequires": [],
-          "otherRequires": [
-            {"ammo": {"type": "Super", "count": 1}}
-          ],
-          "note": "The ability to shoot a Super at a precise location to hit an offscreen inanimate target, e.g. a Super block.",
-          "devNote": [
-            "It's recommended to apply a number of tries as leniency here.",
-            "Although, the difficulty is very variable by strat so maybe it's preferrable to apply a leniency by individual strat rather than to the tech."
-          ]
-        },
-        {
-          "id": 127,
-          "name": "canGateGlitch",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": [
-            "The ability to open a left-facing blue or green gate from the right, using Missiles or Supers.",
-            "The generally applicable method to do this is to stand some distance away from the gate, hold angle-up, jump,",
-            "press and hold forward, then frame-perfectly fire a shot just before Samus would bonk the gate."
-          ],
-          "detailNote": [
-            "It is recommended to stand 2 pixels away from the gate.",
-            "From this position, the shot will always clip through the gate as long as shot is pressed 2 frames after forward.",
-            "This remains true regardless of whether Samus is in air or underwater physics.",
-            "The height at which the shot is fired does not matter,",
-            "as long as it is high enough to not pass under the switch on the other side of the gate.",
-            "The shot can be fired either before or after Samus bonks the ceiling,",
-            "but there is an advantage to waiting until after bonking,",
-            "because 1) this puts the shot closer to the center of the frame window that works,",
-            "and 2) it allows the player to focus on the critical timing, which is between the forward and shot press,",
-            "without being distracted by the jump."
-          ],
-          "devNote": [
-            "Standing 0 or 1 pixels from the gate never works.",
-            "Standing 3 pixels away, some subpixels fail to work at all.",
-            "Standing 4 pixels away, the required timing between forward and shot depends on subpixels.",
-            "Standing 5 pixels away, some subpixels fail to work at all.",
-            "A number of tries can't be applied as leniency within this tech's requirements, because the resource cost is not included in the tech (it varies with circumstances).",
-            "There is a helper for each combination of circumstances, and it's recommended to apply a number of tries as leniency on all such helpers that use this tech."
-          ]
-        },
-        {
-          "id": 128,
-          "name": "canWrapAroundShot",
-          "techRequires": [],
-          "otherRequires": [
-            "Wave",
-            "Charge"
-          ],
-          "note": "The ability to reach targets on one side of a room by shooting Wave Beam at the right spot in the opposite wall."
-        },
-        {
-          "id": 129,
-          "name": "canGrappleClip",
-          "techRequires": [],
-          "otherRequires": [
-            "Grapple"
-          ],
-          "note": "Using Grapple on an enemy or grapple block to clip into walls and other surfaces.",
-          "devNote": "FIXME This could use a better description."
         },
         {
           "id": 130,
@@ -2151,80 +1757,35 @@
             "The ability to follow a shot to prevent it from despawning before hitting its target.",
             "This may include aiming between enemies or waiting for the shot to travel some distance before following it."
           ]
-        },
-        {
-          "id": 131,
-          "name": "canAutoCancelWeapon",
-          "techRequires": [],
-          "otherRequires": [],
-          "note": [
-            "The ability to set a HUD equipment item (Missile, Super, Power Bomb, Grapple, XRay Scope) to be single use.",
-            "Doing this allows for a fast beam shot following the item use, or can reduce button input complexity.",
-            "The button combination is 'Item Select' + 'Item Cancel' pressed together."
-          ]
         }
       ]
     },
     {
       "name": "Speed Booster",
-      "description": "Techs related to Speed Booster use. Note that short charging is not a tech per se.",
+      "description": "Techs related to Speed Booster use.",
       "techs": [
         {
-          "id": 211,
-          "name": "canDash",
-          "techRequires": [],
+          "id": 212,
+          "name": "canSpeedyJump",
+          "techRequires": [
+          ],
           "otherRequires": [
-            {"noBlueSuit": {}}
+            "SpeedBooster"
           ],
-          "note": ["The ability to use the dash button to gain run speed."],
-          "devNote": [
-            "This is ability is very simple, but it is useful to model since dashing may not be possible in some contexts,",
-            "such as while carrying a blue suit."
+          "note": [
+            "The ability to use dash speed with Speed Booster to jump further."
+          ]
+        },
+        {
+          "id": 197,
+          "name": "canSidePlatformCrossRoomJump",
+          "techRequires": [
+            {"tech": "canSpeedyJump"}
           ],
-          "extensionTechs": [
-            {
-              "id": 212,
-              "name": "canSpeedyJump",
-              "techRequires": [
-                "canDash"
-              ],
-              "otherRequires": [
-                "SpeedBooster"
-              ],
-              "note": [
-                "The ability to use dash speed with Speed Booster to jump higher and possibly further.",
-                "Without HiJump, it is also possible to use a short speedy jump to jump lower;",
-                "this has fewer applications, but can be useful, i.e. to jump further if there is a low ceiling."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 73,
-                  "name": "canTrickyDashJump",
-                  "techRequires": [
-                    "canSpeedyJump",
-                    "canTrickyJump"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "Using Speed Booster and jumping with a precise runway length in order to jump higher than with a slightly shorter or longer run.",
-                    "This works because of the extreme non-linearity of the speed to jump height ratio, when Speed Booster is active."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 197,
-              "name": "canSidePlatformCrossRoomJump",
-              "techRequires": [
-                "canDash",
-                {"tech": "canSpeedyJump"}
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to jump through a horizontal door transition from a nearby platform below the doorway,",
-                "jumping close and low enough through the door to be able to pass through while carrying upward momentum into the next room."
-              ]
-            }
+          "otherRequires": [],
+          "note": [
+            "The ability to jump through a horizontal door transition from a nearby platform below the doorway,",
+            "jumping close and low enough through the door to be able to pass through while carrying upward momentum into the next room."
           ]
         },
         {
@@ -2233,9 +1794,9 @@
           "techRequires": [],
           "otherRequires": [],
           "note": [
-            "The ability to use the Speed Booster to store a shinecharge, then fly in a direction until an obstacle is hit or Samus gets down to 29 energy.",
-            "This is done by gaining enough speed that Samus turns blue, pressing down to gain a shinecharge, then pressing jump after Samus has come to a stop.",
-            "Holding angle-up while pressing jump will cause Samus to shinespark diagonally instead of vertically."
+            "The ability to use the Speed Booster to store a shinecharge, then fly in a direction until an obstacle is hit.",
+            "This is done by gaining enough speed until Samus flashes red, pressing down to gain a shinecharge, then pressing jump while Samus is in a neutral state.",
+            "Holding forward or up-forward after pressing jump will cause Samus to shinespark forward or diagonally respectively."
           ],
           "devNote": "SpeedBooster is not required to Shinespark, only to Shinecharge.",
           "extensionTechs": [
@@ -2248,10 +1809,12 @@
               "otherRequires": [],
               "note": [
                 "The ability to shinespark horizontally from the ground.",
-                "This can be achieved by starting without horizontal momentum and pressing jump and then forward while still holding jump (or repressing jump).",
-                "These inputs can be done in rapid succession or with a short delay.",
-                "Shinesparking in water can be done the same way, but requires a slightly longer delay between the jump and forward presses.",
-                "If needing to spark near ground level, avoid being crouched when pressing jump, as crouch jumping will boost Samus vertically and result in a higher position for the spark."
+                "This can be achieved by starting without horizontal momentum and holding the desired direction after pressing jump."
+              ],
+              "detailNote": [
+                "The shinespark wind-up is a brief period during which the player can control the direction of the spark.",
+                "During the wind-up, if you hold up, up-forward, or forward, Samus will spark up, diagonally, or horizontally, respectively.",
+                "If the wind-up expires, Samus will default to a vertical spark."
               ],
               "extensionTechs": [
                 {
@@ -2264,19 +1827,7 @@
                   "otherRequires": [],
                   "note": [
                     "The ability to jump and shinespark horizontally mid-air.",
-                    "From a spin jump, a shinespark wind-up is triggered by releasing either forward or jump (or both) and pressing either up or angle-up.",
-                    "The wind-up is a brief period during which the player can control the direction of the spark.",
-                    "During the wind-up, if jump is pressed together with up, angle-up, or forward, Samus will immediately spark up, diagonally, or horizontally, respectively.",
-                    "If the wind-up expires, Samus will default to a vertical spark.",
-                    "If jump is held when activating the wind-up by pressing up or angle-up, then the wind-up is effectively skipped as the spark activates immediately."
-                  ],
-                  "detailNote": [
-                    "For a mid-air horizontal spark, the sequence is to spin-jump, release jump, tap up or angle-up to activate the wind-up, then press forward and jump to spark;",
-                    "it is also possible to hold forward the entire time;",
-                    "either way, the important points are to be sure to release jump before activating the wind-up,",
-                    "and be sure to release up/angle-up (pressing or holding forward instead) before repressing jump to activate the spark.",
-                    "The wind-up period is fairly lenient, so the timing of the jump input after the up/angle doesn't need to be rushed.",
-                    "Note that mid-air shinesparks can't be performed from a fall, only from a jump."
+                    "From a spin jump, a shinespark wind-up can be triggered by unspinning (by shooting or by aiming up or down) and pressing jump again."
                   ]
                 }
               ]
@@ -2290,9 +1841,8 @@
               "otherRequires": [],
               "note": [
                 "The ability to perform simple movement with a shinespark charge timer running to get into position to shinespark.",
-                "This reposition may be necessary to avoid obstacles, conserve energy, etc.",
-                "After moving, be sure to wait for Samus to come to a complete stop before pressing jump to spark,",
-                "because if Samus has horizontal momentum then jumping will cause Samus to spin jump instead of sparking."
+                "This reposition may be necessary to avoid obstacles, get in position, etc.",
+                "After moving, be sure to release forward/backward before pressing jump to spark."
               ],
               "extensionTechs": [
                 {
@@ -2303,47 +1853,9 @@
                   ],
                   "otherRequires": [],
                   "note": [
-                    "The ability to jump and shinespark mid-air: vertically or diagonally. This is often used to save Energy when shinesparking.",
+                    "The ability to jump and shinespark mid-air: vertically but also horizontally and diagonally.",
                     "This is typically done from a spin jump, in order to not spark immediately, while still on the ground.",
-                    "To shinespark vertically, either press up while midair, or release jump and then press angle up.",
-                    "To spark diagonally, press angle up while midair while still holding jump (or repressing jump) but while not holding forward."
-                  ],
-                  "detailNote": [
-                    "Midair shinesparking is complex and there are other methods to trigger them, but these are some of the easiest.",
-                    "It is also possible to shinespark horizontally, but that is not expected here.",
-                    "Note that mid-air shinesparks can't be performed from a fall, only from a jump."
-                  ],
-                  "extensionTechs": [
-                    {
-                      "id": 135,
-                      "name": "canShinesparkDeepStuck",
-                      "techRequires": [
-                        "canMidairShinespark"
-                      ],
-                      "otherRequires": [],
-                      "note": [
-                        "Activating a shinespark to get deep stuck in a door.",
-                        "This is done by spin jumping, facing away from the door, and pressing angle up to activate a shinespark on the same frame as getting a wall jump check.",
-                        "While going through the transition, hold jump and angle up."
-                      ],
-                      "detailNote": [
-                        "If enough shinecharge frames are available, the recommended method is to moonwalk back into the doorway and perform a stationary spin jump:",
-                        "with this method, the deep stuck will always succeed as long as the forward press and angle-up press happen on the same frame.",
-                        "If instead approaching the door with momentum,",
-                        "backward must be pressed before Samus is in wall-jump check range,",
-                        "but close enough that Samus will reach wall-jump check range during the turnaround deceleration;",
-                        "angle-up must then be pressed on the frame that the wall-jump check triggers.",
-                        "This will need to happen after a delay of at least 1 frame after the backward press, but possibly more at high speeds.",
-                        "Note that if backward is pressed while already in wall-jump check range, there is no timing for the angle-up press that will work:",
-                        "if angle-up is pressed on the same frame as the wall-jump check, Samus will be facing the wrong direction when the spark activates,",
-                        "and if not, then the spark will not activate at all.",
-                        "With a walking spin-jump toward the door (i.e. no dash speed), the angle-up press will usually need to be delayed by exactly 1 frame after the backward press,",
-                        "and the backward press will usually also be frame-perfect, right at the edge of the wall-jump check range.",
-                        "At higher speeds, there will be a larger frame window for the backward press as the turnaround deceleration will last longer,",
-                        "but the angle-up press is still frame-perfect,",
-                        "and its required timing (relative to the backward press) will vary based on Samus' X position when the backward press happens."
-                      ]
-                    }
+                    "To shinespark while jumping, either shoot or press up while midair, then press jump."
                   ]
                 },
                 {
@@ -2355,8 +1867,7 @@
                   ],
                   "otherRequires": [],
                   "note": [
-                    "The ability to make multiple movement actions with a shinespark charge timer running to get into position to shinespark.",
-                    "This reposition may be necessary to avoid obstacles, conserve energy, etc."
+                    "The ability to make multiple movement actions with a shinespark charge timer running to get into position to shinespark."
                   ],
                   "extensionTechs": [
                     {
@@ -2376,563 +1887,16 @@
               ]
             },
             {
-              "id": 139,
-              "name": "canUseSpeedEchoes",
-              "techRequires": [
-                "canShinespark"
-              ],
-              "otherRequires": [],
-              "note": "Using the Samus echoes that are emitted after a shinespark bonk as a weapon to kill enemies."
-            },
-            {
-              "id": 189,
-              "name": "canControlShinesparkEnd",
-              "techRequires": [
-                "canShinespark"
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to control where a shinespark ends, by starting with a certain amount of energy."
-              ]
-            },
-            {
-              "id": 203,
-              "name": "canShinesparkSlopeClip",
+              "name": "canShinesparkRecharge",
               "techRequires": [
                 "canHorizontalShinespark"
               ],
               "otherRequires": [],
               "note": [
-                "The ability to clip into a slope-type wall by shinesparking into it.",
-                "In some cases this may require activating the spark at a precise horizontal position.",
-                "Clipping into a wall in this way can be used to set up an X-Ray climb."
+                "The ability to regain speed boosting state by shinesparking into a slope.",
+                "In some cases this may require activating the spark at a precise horizontal position."
               ]
             }
-          ]
-        },
-        {
-          "id": 140,
-          "name": "canSlowShortCharge",
-          "techRequires": [
-            "canDash"
-          ],
-          "otherRequires": [
-            "SpeedBooster"
-          ],
-          "note": [
-            "The ability to control Samus' run speed while shortcharging by releasing run after achieving blue.",
-            "Being able to 4 tap is expected as that brings out the most value from this tech."
-          ],
-          "devNote": [
-            "The SpeedBooster and canDash requirements are included for clarity, though they are redundant",
-            "with the shinecharge or blue speed requirements that always accompany this tech (enforced by tests)."
-          ]
-        },
-        {
-          "id": 207,
-          "name": "canCarryFlashSuit",
-          "techRequires": [
-            "canShinechargeMovementComplex"
-          ],
-          "otherRequires": [],
-          "note": [
-            "A flash suit is a glitched state where Samus has the ability to shinespark without having a shinecharge timer.",
-            "It is most commonly obtained with a spike suit, but can also be obtained by interrupting a Crystal Flash, as well as other methods.",
-            "Samus will lose a flash suit when shinecharging, using X-ray, or Crystal Flashing,",
-            "and she will use the flash suit when performing any inputs that would normally use a shinespark when having a shinecharge, such as standing jump, or aiming up or diagonally up after jumping."
-          ],
-          "detailNote": [
-            "Some basic movement techniques that can help prevent accidentally using a flash suit include:",
-            "spin jumping or jumping with angle down held, and holding angle down for at least as long as holding jump;",
-            "avoiding crouch jumps - however, crouch jumping can be performed underwater while holding shoot, or by holding down while jumping;",
-            "It is worth noting that shinecharging removes a flash suit, but gaining blue speed does not - so it is possible to speedball, blue space jump, etc."
-          ],
-          "extensionTechs": [
-            {
-              "id": 141,
-              "name": "canSpikeSuit",
-              "techRequires": [
-                "canCarryFlashSuit"
-              ],
-              "otherRequires": [
-                "Morph",
-                {"gainFlashSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a flash suit using spikes or similar damage source.",
-                "Gain a shinecharge, take a spike hit while morphed, unmorphing either 1 or 2 frames after taking damage.",
-                "Then press jump to activate a shinespark on the last frame of knockback, 10 frames after taking damage."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 233,
-                  "name": "canTrickySpikeSuit",
-                  "techRequires": [
-                    "canSpikeSuit"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to perform a spike suit using a more difficult setup,",
-                    "which may include tricky enemy dodges, bomb boosting, or using Spring Ball."
-                  ]
-                },
-                {
-                  "id": 234,
-                  "name": "canPatientSpikeSuit",
-                  "techRequires": [
-                    "canSpikeSuit"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to gain a flash suit using setups that take longer per attempt,",
-                    "involving crossroom shinecharges, long traversals, or room resets to use a farm."
-                  ]
-                },
-                {
-                  "id": 241,
-                  "name": "canRiskySpikeSuit",
-                  "techRequires": [
-                    "canSpikeSuit"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to gain a flash suit using a setup that has to be successful on the first try.",
-                    "Failing the spikesuit could require a revert as a second attempt may not be possible",
-                    "Examples include one way crumble blocks or where the intial spark is used to escape."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 178,
-              "name": "canElevatorCrystalFlash",
-              "techRequires": [
-                "canCarryFlashSuit",
-                {"tech": "canCrystalFlash"}
-              ],
-              "otherRequires": [
-                {"gainFlashSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a flash suit by interrupting a crystal flash by going down an elevator.",
-                "While on the elevator platform, place a Power Bomb midair, pixel perfectly, at the height where Samus can crystal flash while standing.",
-                "The Power Bomb will need to be centered on her hitbox, which may not be possible with a full height jump.",
-                "While standing, press the crystal flash inputs, where the down press is not pressed until the last frame, where the inputs are checked.",
-                "This occurs approximately 13 frames after the Power Bomb explosion is completely gone.",
-                "Instead of crystal flashing, Samus will go down the elevator. If it was done properly, Samus' beam will be grey in color."
-              ],
-              "devNote": [
-                "It is possible to retain a blue suit while performing an elevator Crystal Flash,",
-                "ending with both a blue suit and a flash suit."
-              ]
-            },
-            {
-              "id": 210,
-              "name": "canSlopeSpark",
-              "techRequires": [
-                "canHorizontalDamageBoost",
-                "canCarryFlashSuit"
-              ],
-              "otherRequires": [
-                {"gainFlashSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a flash suit without Morph by using an enemy damage boost to land on a slope and spark before knockback frames have expired.",
-                "Gain a shinecharge, then while moving into an enemy near the top of a slope, frame perfectly switch directions while pressing jump and hold both back and jump for 4 or 5 frames.",
-                "Jump can be pressed one frame before or on the same frame as the direction switch, then after 4 or 5 frames release either jump, back or both simultaneously.",
-                "If only releasing back or jump then there is no time limit on how long the other input can be held, Samus will just remain in the slope spark pose until a shinespark is initiated."
-              ],
-              "detailNote": [
-                "A common failure is switching directions too late. The frame perfect direction switch is very early, one frame before the damage pose appears.",
-                "This can be difficult to judge, especially with faster moving enemies. Switching directions on the correct frame will give a very small damage boost, turning around and landing on the slope.",
-                "Holding back and jump for more than 5 frames will cause Samus to spark horizontally. If the direction switch was exactly one frame late, Samus will land on the slope but no spark will occur."
-              ]
-            },
-            {
-              "id": 221,
-              "name": "canRModeCrystalFlashInterrupt",
-              "techRequires": [
-                "canRMode",
-                {"tech": "canCrystalFlash"},
-                "canCarryFlashSuit"
-              ],
-              "otherRequires": [
-                {"resourceAtMost": [{"type": "RegularEnergy", "count": 50}]},
-                {"resourceAtMost": [{"type": "ReserveEnergy", "count": 0}]},
-                {"or": [
-                  {"disableEquipment": "ETank"},
-                  {"resourceMaxCapacity": [{"type": "RegularEnergy", "count": 99}]}
-                ]},
-                "Morph",
-                {"ammo": {"type": "PowerBomb", "count": 1}},
-                {"resourceAvailable": [{"type": "Missile", "count": 10}]},
-                {"resourceAvailable": [{"type": "Super", "count": 10}]},
-                {"resourceAvailable": [{"type": "PowerBomb", "count": 10}]},
-                {"disableEquipment": "Varia"},
-                {"disableEquipment": "Gravity"},
-                {"gainFlashSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a flash suit by interrupting a Crystal Flash with an R-mode forced standup.",
-                "This can be done by taking enough damage to force an auto reserve trigger after the Crystal Flash has at least partially filled the Reserve Energy."
-              ],
-              "detailNote": [
-                "It is typically required to have a small number of E-Tanks in order to be able to take enough damage to trigger reserves.",
-                "It is also required to use an enemy that can survive a Power Bomb explosion, or one that can respawn near Samus and deal enough damage before dying.",
-                "Note that the more Energy in reserves Samus has when they are triggered, the fewer remaining i-frames she will have when regaining mobility,",
-                "so a second hit may be difficult to avoid or may trigger automatically, if the enemy stays nearby."
-              ],
-              "devNote": [
-                "Strats are only tested with zero E-Tanks, unless otherwise documented.",
-                "FIXME: Some strats can be done with more than one E-Tank, which needs to be represented without requiring disabling E-Tanks.",
-                "The amount of resources consumed depends upon when during the Crystal Flash the reserves trigger, which will be strat dependent.",
-                "The amount of Energy remaining after the strat is complex and depends on the number of Reserve Tanks, when Samus gets hit, and by which enemy;",
-                "for simplicity, it is just assumed that Samus retains the small amount of Energy she had before the Crystal Flash (50 or less) and doesn't gain any refill.",
-                "For artificial morph setups, the reserve trigger exits G-mode.",
-                "Being able to toggle suits is important for most applications; while it is not required for all applications, the logic is currently written assuming you can toggle them."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 226,
-                  "name": "canComplexRModeCrystalFlashInterrupt",
-                  "techRequires": [
-                    "canRModeCrystalFlashInterrupt"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to R-mode forced standup Crystal Flash interrupt in more complex scenarios.",
-                    "This may include timing enemy contact to occur immediately after Samus gains Reserve Energy, to prevent a double hit;",
-                    "unintuitive enemy positioning, to prevent the enemy from being killed by the Power Bomb or light orb;",
-                    "and other unusual enemy setups."
-                  ],
-                  "extensionTechs": [
-                    {
-                      "id": 229,
-                      "name": "canTrickyRModeCrystalFlashInterrupt",
-                      "techRequires": [
-                        "canComplexRModeCrystalFlashInterrupt"
-                      ],
-                      "otherRequires": [],
-                      "note": [
-                        "The ability to R-mode forced standup Crystal Flash interrupt in precise, unintuitive or slightly luck-based scenarios.",
-                        "This may also include precisely and blindly timing a Power Bomb to occur as an enemy is approaching off-camera,",
-                        "or Crystal Flashing at the top of a bomb boost. This may also include tricky ways to end with more than 50 Energy."
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 213,
-              "name": "canRModeKnockbackSpark",
-              "techRequires": [
-                "canRMode",
-                "canCarryFlashSuit",
-                "canPreciseReserveRefill"
-              ],
-              "otherRequires": [
-                {"gainFlashSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a flash suit without Morph by using enemy damage to trigger reserves and cause a forced standup.",
-                "After entering a room in R-Mode, farm enemies to add between 1-4 energy into the reserve tank.",
-                "Damage down until the next enemy contact will trigger reserves.",
-                "Shinecharge and get hit by an enemy while stationary.",
-                "Frame perfectly press jump to activate a shinespark on the last frame before the knockback timer expires, 4 frames after the enemy contact."
-              ],
-              "detailNote": [
-                "Pressing jump very early, before the enemy contact, will usually result in an interrupted shinespark resulting in a blue suit.",
-                "Pressing jump early, during the reserve refill (1 to 4 frames depending on reserve energy), will result in no shinespark.",
-                "Pressing jump 1 frame late likewise results in no shinespark.",
-                "Pressing jump 2 or more frames late will result in a vertical shinespark.",
-                "Damage from a slow moving enemy will usually kill Samus after i-frames expire; for this type of enemy shinespark away as soon as Samus starts to turn blue."
-              ]
-            },
-            {
-              "id": 219,
-              "name": "canXModeSpikeSuit",
-              "techRequires": [
-                "canXMode",
-                "canSpikeSuit"
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to gain a flash suit by using spike X-Mode to gain the initial shinecharge instead of a runway."
-              ]
-            },
-            {
-              "id": 208,
-              "name": "canComplexCarryFlashSuit",
-              "techRequires": [
-                "canCarryFlashSuit"
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to preserve a flash suit while performing strats that have a moderately high risk of losing the flash suit.",
-                "For example, jumping into an IBJ without HiJump, which can be done from an angle down jump or a spin jump.",
-                "This can also sometimes have applications while dodging enemies or while taking damage from them.",
-                "Damage boosting can be tricky, as it requires holding both backwards and jump until Samus lands; releasing either too early will use the flash suit.",
-                "It is possible to morph and unmorph midair to switch from a \"jumping\" to \"falling\" state, in order to be able to aim up or diagonally up while midair;",
-                "one common reason to do this is to grapple across a ceiling, which requires a morph and unmorph between each swing."
-              ],
-              "detailNote": [
-                "Other examples include grapple jumping with HiJump, and, using a bomb boost to escape water, which can be made reasonable by holding shot to prevent sparking while in the water.",
-                "This also includes the ability to gate glitch with either Spring Ball or underwater; with Spring Ball - morph, jump, then unmorph in order to be able to angle up shot;",
-                "while underwater - hold down while jumping or crouch jumping, then morph and unmorph in order to be able to angle up shot.",
-                "It is possible to ice clip with a frozen enemy, which requires the enemy to be frozen pixel-perfectly at a location much higher than normal, because Samus is not able to crouch jump or use X-ray.",
-                "It is also possible to use a flash suit to ceiling clip, which can be useful as it expands the pixel window for clipping, and can be done suitless underwater."
-              ],
-              "devNote": "FIXME: Unusual uses of a flash suit, or flash suit ceiling clips can eventually be separated off into a separate tech.",
-              "extensionTechs": [
-                {
-                  "id": 142,
-                  "name": "canTrickyCarryFlashSuit",
-                  "techRequires": [
-                    "canComplexCarryFlashSuit"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to preserve a flash suit while performing strats that have a high risk of losing the flash suit.",
-                    "For example, performing a gate glitch in air without the use of Spring Ball - from a spin jump, morph then unmorph, in order to be able to angle up shot.",
-                    "This also expects the ability to grapple jump without the use of HiJump."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 214,
-              "name": "canUseFlashSuitInitialSpark",
-              "techRequires": [
-                "canCarryFlashSuit"
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to utilize the initial spark while obtaining a flash suit through a spike suit or slope spark.",
-                "This will typically be used to spark through a door while maintaining a flash suit."
-              ]
-            }
-          ]
-        },
-        {
-          "id": 215,
-          "name": "canCarryBlueSuit",
-          "techRequires": [],
-          "otherRequires": [
-            "SpeedBooster",
-            "canShinechargeMovementComplex"
-          ],
-          "note": [
-            "A blue suit is a glitched state where Samus has the ability to pass through (and destroy) bomb blocks, Speed blocks, and most enemies.",
-            "This is similar to the blue state obtained by running with Speed Booster, except that a blue suit continues even after Samus stops moving.",
-            "A blue suit is obtained by interrupting a shinespark or shinespark wind-up,",
-            "for example using a Crystal Flash or R-Mode forced standup, or by killing Draygon or being drained by the Baby Metroid.",
-            "Actions that cause Samus to lose a blue suit include dashing, shinesparking, or falling into sand (though walking across sand is fine)."
-          ],
-          "detailNote": [
-            "1) While carrying a blue suit, Samus may get a neutral damage boost from an enemy after mid-air morphing.",
-            "2) If Samus is on the ground, morphed, and pressing against a wall with a blue suit,",
-            "Samus will not be boosted by Bombs, Power Bombs, or enemy damage;",
-            "therefore, release directional inputs in order to get such a boost."
-          ],
-          "devNote": [
-            "It is possible to carry a blue suit without Speed Booster, but in this case the blue suit will be lost if the game is paused,",
-            "and we are not yet prepared to model this."
-          ],
-          "extensionTechs": [
-            {
-              "id": 242,
-              "name": "canBlueSuitSpikeJump",
-              "techRequires": [
-                "canCarryBlueSuit"
-              ],
-              "otherRequires": [],
-              "note": [
-                "The ability to navigate spikes while carrying a blue suit in the presence of active enemies.",
-                "In this situation, Samus' i-frames are instantly eliminated whenever Samus falls or walks forward,",
-                "To avoid a rapid chain of spike hits, hold forward while landing on the spikes so that Samus is boosted downward,",
-                "and release forward before knockback ends, so that Samus does not walk forward.",
-                "If successful, Samus will be standing on the spikes, with 60 frames of invulnerability.",
-                "From here, Samus can jump straight up out of the spikes,",
-                "or spin jump by turning around with a buffered jump."
-              ],
-              "detailNote": [
-                "It is also possible to spin jump without a buffered jump,",
-                "but it requires pressing jump exactly one frame after the directional input (forward or backward)."
-              ]
-            },
-            {
-              "id": 216,
-              "name": "canRModeSparkInterrupt",
-              "techRequires": [
-                "canCarryBlueSuit",
-                "canRMode"
-              ],
-              "otherRequires": [
-                {"shinespark": {"frames": 0, "excessFrames": 0}},
-                {"gainBlueSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a blue suit by triggering an R-Mode forced stand-up during a shinespark wind-up.",
-                "To do this, enter a room in R-Mode and put some energy back into reserves,",
-                "for example by farming enemy drops or performing a Crystal Flash.",
-                "Damage down to where auto-reserves will trigger after one more enemy hit.",
-                "Use a runway to gain a shinecharge, and press jump to activate shinespark wind-up near an enemy,",
-                "in such a way that the enemy hits Samus during the wind-up, triggering an R-Mode forced stand-up."
-              ],
-              "detailNote": [
-                "If shinesparking mid-air, Samus must either jump without dash speed or cancel it by turning around mid-air;",
-                "otherwise a blue suit will not be obtained."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 222,
-                  "name": "canRModePauseAbuseSparkInterrupt",
-                  "techRequires": [
-                    "canPauseAbuse",
-                    "canRModeSparkInterrupt"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "The ability to gain a blue suit by triggering an R-Mode forced stand-up during a shinespark wind-up,",
-                    "combined with using pause abuse to delay the interrupt, such as when the interrupting damage must be",
-                    "received with Samus not being in a shinespark windup. Execution is similar to a standard Spark Interrupt",
-                    "except that Reserves are set to Manual, and the player must press Start to pause just before taking the",
-                    "interrupting damage to reach 00 energy. The player must then initiate windup just before the pause fadeout",
-                    "completes. Once the game is paused, switching Reserve to Auto and unpausing will complete the R-Mode",
-                    "interrupt. The screen will remain completely black during this time, which can be corrected by pausing the",
-                    "game again."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 217,
-              "name": "canCrystalSpark",
-              "techRequires": [
-                "canCarryBlueSuit"
-              ],
-              "otherRequires": [
-                {"shinespark": {"frames": 0, "excessFrames": 0}},
-                "canCrystalFlash",
-                {"gainBlueSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a blue suit by activating a Crystal Flash during shinespark wind-up.",
-                "This is done by gaining a shinecharge, jumping, mid-air morphing, and laying a Power Bomb at a pixel-perfect height,",
-                "unmorphing, activating the shinespark wind-up by pressing jump, then holding the Crystal Flash inputs."
-              ],
-              "detailNote": [
-                "If unlimited shinecharge frames are available (e.g. if using a flash suit),",
-                "there is a 31-frame window for when to activate the shinespark wind-up:",
-                "the window begins 1 frame after the Power Bomb explosion has reached its maximum size,",
-                "and it ends some time after the screen has fully faded back to normal brightness.",
-                "But normally it is necessary to activate the wind-up in the earlier part of the window, before shinecharge frames run out.",
-                "The shinespark may be activated with Samus in a crouched pose, a crouched pose with angle-down held, or a standing pose,",
-                "each of these has a different requirement for the height of the Power Bomb.",
-                "It is recommended to aim for the crouched angle-down position, which is the lowest one:",
-                "a visual cue is that the Power Bomb becomes flush against the morph ball at the peak of its animation.",
-                "If the Power Bomb overlaps the morph ball animation at all then it is laid too low.",
-                "The standing pose works with the Power Bomb placed 2 pixels higher than with the crouched angle-down pose.",
-                "The crouch pose works with the Power Bomb placed 8 pixels higher than with the standing pose.",
-                "The position that works from the standing pose is 1 pixel higher than the position where",
-                "Samus would be able to Crystal Flash while standing without sparking."
-              ],
-              "devNote": [
-                "This tech should not be used directly; instead use a helper,",
-                "in order to correctly account for the amount of Crystal Flash refill, which depends on the environment."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 227,
-                  "name": "canUnderwaterCrystalSpark",
-                  "techRequires": [
-                    "canCrystalSpark",
-                    "canSuitlessMaridia"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "Perform a Crystal Spark while on a shinecharge timer with underwater physics."
-                  ],
-                  "detailNote": [
-                    "If performing the spark from an angle-down crouch, angle-down must be released immediately after jumping,",
-                    "in order for the spark to activate."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 223,
-              "name": "canXModeBlueSuit",
-              "techRequires": [
-                "canXMode",
-                "canCarryBlueSuit"
-              ],
-              "otherRequires": [
-                {"gainBlueSuit": {}},
-                {"noFlashSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a blue suit by shinesparking while in X-Mode and exiting X-Mode before the shinespark has crashed.",
-                "Release dash during the shinespark wind-up animation to exit X-Mode, interrupting the shinespark and gaining a blue suit.",
-                "A blue suit will not be gained if dash is released after a shinespark has crashed against a wall or object.",
-                "Releasing dash mid shinespark will cause Samus to Superjump and potentially go out of bounds but this can also be used to jump away from spikes or thorns.",
-                "Care must be taken around spikes or thorns after a blue suit is gained if there are active enemies as I-frames will expire quickly and escaping can be difficult."
-              ],
-              "extensionTechs": [
-                {
-                  "id": 160,
-                  "name": "canSuperjump",
-                  "techRequires": [
-                    "canXModeBlueSuit"
-                  ],
-                  "otherRequires": [],
-                  "note": [
-                    "Ability to Shinespark while in XMode in a controlled way.",
-                    "A side effect of Superjumping is that Samus gains a Blue Suit."
-                  ]
-                }
-              ]
-            },
-            {
-              "id": 224,
-              "name": "canDoubleXModeBlueSuit",
-              "techRequires": [
-                "canXModeBlueSuit",
-                "canCarryBlueSuit"
-              ],
-              "otherRequires": [
-                {"noFlashSuit": {}},
-                {"gainBlueSuit": {}}
-              ],
-              "note": [
-                "The ability to gain a blue suit by shinesparking in X-Mode and exiting X-Mode before the shinespark has crashed.",
-                "Build the intial shinecharge by entering X-Mode with dash speed, once shinecharged release dash to exit X-Mode.",
-                "Before the shinecharged window expires, quickly re-enter X-Mode and peform a shinespark. Due to the short window, this second X-Mode has to be done first try.",
-                "Release dash during the shinespark wind-up animation to exit X-Mode, interrupting the shinespark and gaining a blue suit.",
-                "A blue suit will not be gained if dash is released after a shinespark has crashed against a wall or object.",
-                "Releasing dash mid shinespark will cause Samus to Superjump and potentially go out of bounds but this can also be used to jump away from spikes or thorns.",
-                "Care must be taken around spikes or thorns after a blue suit is gained if there are active enemies as I-frames will expire quickly and escaping can be difficult."
-              ]
-            }
-          ]
-        },
-        {
-          "id": 143,
-          "name": "canSpeedKeep",
-          "techRequires": [
-            "canBounceBall",
-            "canUseIFrames",
-            "canDash"
-          ],
-          "otherRequires": [
-            "SpeedBooster"
-          ],
-          "note": [
-            "The ability to retain the Dash counter and momentum by frame perfectly unmorphing before taking damage from spikes.",
-            "It is necessary to bounce while in Morph Ball, either by falling or by taking damage, to set the correct fall state for a SpeedKeep.",
-            "This allows for charging a Shinespark or Temporary Blue using a shorter runway if there is a stretch of spikes available.",
-            "It is also possible to use multiple SpeedKeeps to build up the Dash counter without travelling much distance in a room by applying canChainTemporaryBlue movements."
           ]
         },
         {
@@ -2946,7 +1910,7 @@
         },
         {
           "id": 145,
-          "name": "canBlueSpaceJump",
+          "name": "canSpaceBoost",
           "techRequires": [
             "canDash"
           ],

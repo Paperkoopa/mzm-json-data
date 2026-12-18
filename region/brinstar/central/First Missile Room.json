@@ -46,12 +46,16 @@
         {
           "name": "Deorem Miniboss",
           "lockType": "bossFight",
-          "unlockStrats": [{
-            "name": "Defeat Deorem",
-            "requires": [{"not": "f_DefeatedDeorem"}],
-            "link": [5, 3],
-            "setsFlags": ["f_DefeatedDeorem"]
-          }]
+          "unlockStrats": [
+            {
+              "name": "Defeat Deorem",
+              "requires": [
+                {"not": "f_DefeatedDeorem"}
+              ],
+              "link": [5, 3],
+              "setsFlags": ["f_DefeatedDeorem"]
+            }
+          ]
         }
       ],
       "mapTileMask": [
@@ -81,13 +85,13 @@
   "obstacles": [],
   "enemies": [
     {
-        "id": "e1",
-        "groupName": "Deorem",
-        "enemyName": "Deorem",
-        "quantity": 1,
-        "homeNodes": [3],
-        "spawn": ["Missile"],
-        "stopSpawn": ["f_DefeatedDeorem"]
+      "id": "e1",
+      "groupName": "Deorem",
+      "enemyName": "Deorem",
+      "quantity": 1,
+      "homeNodes": [3],
+      "spawn": ["Missile"],
+      "stopSpawn": ["f_DefeatedDeorem"]
     }
   ],
   "links": [
@@ -135,7 +139,9 @@
       "id": 1,
       "link": [1, 1],
       "name": "Leave with Runway, Left",
-      "requires": ["f_DefeatedDeorem"],
+      "requires": [
+        "f_DefeatedDeorem"
+      ],
       "exitCondition": {
         "leaveWithRunway": {
           "length": 29,
@@ -160,5 +166,6 @@
       }
     }
   ],
-  "notables": []
+  "notables": [],
+  "nextStratId": 1
 }

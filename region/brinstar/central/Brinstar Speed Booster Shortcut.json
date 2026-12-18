@@ -80,11 +80,11 @@
   ],
   "enemies": [
     {
-        "id": "e1",
-        "groupName": "Rippers",
-        "enemyName": "Ripper",
-        "quantity": 2,
-        "homeNodes": [5]
+      "id": "e1",
+      "groupName": "Rippers",
+      "enemyName": "Ripper",
+      "quantity": 2,
+      "homeNodes": [5]
     }
   ],
   "links": [
@@ -132,7 +132,23 @@
     }
   ],
   "strats": [
-
-  ],
-  "notables": []
+    {
+      "link": [2, 2],
+      "name": "Leave with Ball Spark",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "position": "bottom"
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Speed Ball",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithSpeedBall": {}
+      }
+    }
+  ]
 }

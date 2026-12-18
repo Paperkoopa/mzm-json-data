@@ -10,7 +10,7 @@ for path in sorted(Path("../region/").glob("**/*.json")):
     print(f"Processing {path}")
     room_str = path.open("r").read()
     room_json = json.loads(room_str)
-    if room_json.get("$schema") != "../../../schema/m3-room.schema.json":
+    if room_json.get("$schema") != "../../../schema/mzm-room.schema.json":
         continue
 
     next_id = 1

@@ -1,7 +1,7 @@
 # Tool to assign tech IDs where they are missing.
 # This also performs auto-formatting.
 #
-# To use, run "python populate_tech_ids.py" from a working directory of "sm-json-data/scripts".
+# To use, run "python populate_tech_ids.py" from a working directory of "mzm-json-data/scripts".
 
 import json
 from pathlib import Path
