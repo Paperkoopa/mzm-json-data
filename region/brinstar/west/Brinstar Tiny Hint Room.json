@@ -1,0 +1,140 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 30,
+  "name": "Brinstar Tiny Hint Room",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "96 - destination 23"
+    },
+    {
+      "id": 2,
+      "name": "Right Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "97 - destination 10"
+    },
+    {
+      "id": 3,
+      "name": "Chozo Hint Statue",
+      "nodeType": "utility",
+      "nodeSubType": "chozoHintStatue",
+      "mapTileMask": [
+        [2]
+      ]
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 3}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2},
+        {"id": 3}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 1},
+        {"id": 2},
+        {"id": 3}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 5,
+          "openEnd": 1,
+          "steepDownTiles": 2
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "upperMiddle", "lowerMiddle"]
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Runway, Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 3,
+          "openEnd": 1
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Ballspark, Right, Top",
+      "requires": ["f_HintStatueBrinstarWestTiny"],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top"]
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Ballspark, Right",
+      "requires": ["f_HintStatueBrinstarWestTiny"],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle", "bottom"]
+        }
+      }
+    },
+    {
+      "link": [3, 3],
+      "name": "Lower Hint Statue",
+      "requires": ["Morph"],
+      "setsFlags": ["f_HintStatueBrinstarWestTiny"]
+    },
+    {
+      "link": [3, 2],
+      "name": "Lowered Hint Statue",
+      "requires": ["f_HintStatueBrinstarWestTiny"]
+    }
+  ],
+  "notables": [],
+  "nextStratId": 1
+}

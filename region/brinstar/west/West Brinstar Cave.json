@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 35,
+  "name": "West Brinstar Cave",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1],
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Lower Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "doorOrientation": "down",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [2]
+      ],
+      "devNote": "74 - destination 63"
+    },
+    {
+      "id": 2,
+      "name": "Left Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2],
+        [1]
+      ],
+      "devNote": "75 - destination 62"
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 11,
+          "openEnd": 1,
+          "steepUpTiles": 1
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {}
+      }
+    },
+    {
+      "link": [1, 2],
+      "name": "Base",
+      "requires": ["Morph"]
+    },
+    {
+      "link": [2, 1],
+      "name": "Base",
+      "requires": ["Morph"]
+    }
+  ],
+  "notables": [],
+  "nextStratId": 1
+}

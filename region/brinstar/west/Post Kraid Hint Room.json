@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 37,
+  "name": "Post Kraid Hint Room",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "red",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "78 - destination 79"
+    },
+    {
+      "id": 2,
+      "name": "Chozo Hint Statue",
+      "nodeType": "utility",
+      "nodeSubType": "chozoHintStatue",
+      "mapTileMask": [
+        [2]
+      ]
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    }
+  ],
+  "strats": [
+    {
+        "link": [2, 2],
+        "name": "Lower Hint Statue",
+        "requires": ["Morph"],
+        "setsFlags": ["f_HintStatueBrinstarPostKraid"]
+    },
+
+
+
+
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 8,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark, Left, Lower",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle"]
+        }
+      }
+    }
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark, Left, Upper",
+      "requires": ["f_HintStatueBrinstarPostKraid"],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "upperMiddle"]
+        }
+      },
+      "note": "Start from the right platform for top, from the edges of the Statue's hands for upper middle."
+    }
+  ],
+  "notables": [],
+  "nextStratId": 1
+}

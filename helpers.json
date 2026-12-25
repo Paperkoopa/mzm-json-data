@@ -84,10 +84,7 @@
           "devNote": [
             "In the original game, some items don't spawn until certain conditions are met.",
             "These may be unintuitive to players, so randomizers may want to instead spawn all items at all times, which can be done by removing the 'never' in this helper.",
-            "Seven of the eight items in Wrecked Ship only spawn if Phantoon is defeated.",
-            "The item in 230 Missile Room, and the Power Bomb in the Morph Ball Room only spawn if Zebes is awake.",
-            "The item in the Pit Room only spawns if both Morph and Missiles have been collected.",
-            "In addition, in the original game, Morph will no longer spawn if Zebes is awake; this bug is considered never valuable and the data lists it as always spawned regardless of this helper."
+            "The Power Bomb Tank in Landing Site are only collectible after Mother Brain."
           ]
         },
         {
@@ -144,21 +141,21 @@
           ]
         },
         {
-          "name": "h_speedButSlow",
-          "requires": [
-            "never"
-          ],
-          "note": [
-            "Represents having Speed Booster collected but not being able to use it to gain high dash speed.",
-            "This is not applicable to the vanilla game but is included to help support modified Speed Booster items in randomizers."
-          ]
-        },
-        {
           "name": "h_enemyDrops",
           "requires": [],
           "note": [
             "Represents enemy drops being expected. This is intended to be a temporary fix until the enemy drops are documented properly.",
             "This is included to help locate the strats that need the drops modeled properly and in case drops are removed by randomizer settings."
+          ]
+        },
+        {
+          "name": "h_springJumpWithoutHiJump",
+          "requires": [
+            "never"
+          ],
+          "note": [
+            "Represents having the possibility to jump while morphed even without Hi Jump.",
+            "This is not applicable to the vanilla game but is included to help support modifications where Spring Ball is a separate item."
           ]
         }
       ]
@@ -177,57 +174,6 @@
             ]}
           ],
           "devNote": "Zebetites have 140 health and heal 20 health every 0.5 seconds (every 1 second on easy mode). Missiles deal 20, Supers deal 100."
-        },
-        {
-          "name": "h_IBJFromThorns",
-          "requires": [
-            "canUseIFrames",
-            "canJumpIntoIBJ",
-            {"thornHits": 1},
-            {"or": [
-              "canTrickyJump",
-              {"thornHits": 3}
-            ]}
-          ]
-        },
-        {
-          "name": "h_IBJFromSpikes",
-          "requires": [
-            "canUseIFrames",
-            "canJumpIntoIBJ",
-            {"spikeHits": 1},
-            {"or": [
-              "canTrickyJump",
-              {"spikeHits": 3}
-            ]}
-          ]
-        },
-        {
-          "name": "h_heatedIBJFromSpikes",
-          "requires": [
-            "canUseIFrames",
-            "canJumpIntoIBJ",
-            {"spikeHits": 1},
-            {"heatFrames": 100},
-            {"or": [
-              "canTrickyJump",
-              {"and": [
-                {"spikeHits": 3},
-                {"heatFrames": 300}
-              ]}
-            ]}
-          ]
-        },
-        {
-          "name": "h_heatedSpringwall",
-          "requires": [
-            "canSpringwall",
-            {"or": [
-              "canTrickyJump",
-              {"heatFrames": 500}
-            ]}
-          ],
-          "devNote": "2 extra attempts for leniency."
         }
       ]
     },
@@ -285,15 +231,6 @@
           ]
         },
         {
-          "name": "h_navigateUnderwater",
-          "requires": [
-            {"or": [
-              "Gravity",
-              "canSuitlessMaridia"
-            ]}
-          ]
-        },
-        {
           "name": "h_useMorphBombs",
           "requires": [
             "Morph",
@@ -322,10 +259,10 @@
           "requires": [
             {"or": [
               "h_bombThings",
-              "ScrewAttack",
-              "canHorizontalShinespark"
+              "ScrewAttack"
             ]}
-          ]
+          ],
+          "devNote": "TODO: TBD if canHorizontalShinespark should be in here or not"
         },
         {
           "name": "h_destroyChainBombBlocks",
@@ -351,6 +288,30 @@
           ]
         },
         {
+          "name": "h_ballCannon",
+          "requires": [
+            "Morph",
+            "Bombs"
+          ]
+        },
+        {
+          "name": "h_springJump",
+          "requires": [
+            "Morph",
+            {"or": [
+              "HiJump",
+              "h_springJumpWithoutHiJump"
+            ]}
+          ]
+        },
+        {
+          "name": "h_ballSpark",
+          "requires": [
+            "Morph",
+            "h_springJump"
+          ]
+        },
+        {
           "name": "h_additionalBomb",
           "requires": [
             {"or": [
@@ -364,18 +325,18 @@
           "name": "h_hasBeamUpgrade",
           "requires": [
             {"or": [
-              "Charge",
               "Long",
               "Ice",
               "Wave",
               "Plasma"
             ]}
-          ]
+          ],
+          "note": "If Samus has any damaging Beam Upgrade whatsover."
         },
         {
           "name": "h_shinechargeMaxRunway",
           "requires": [
-            {"canShineCharge": {"usedTiles": 45, "openEnd": 1}}
+            {"canShineCharge": {"usedTiles": 30, "openEnd": 1}}
           ]
         },
         {
@@ -391,7 +352,8 @@
             ]},
             "h_openZebetitesLeniency"
           ],
-          "devNote": ["Technically all of the strats that use missiles can be done with 1 fewer missile. It requires fairly precise timing and dodging to open it fast enough.",
+          "devNote": [
+            "Technically all of the strats that use missiles can be done with 1 fewer missile. It requires fairly precise timing and dodging to open it fast enough.",
             "Zebetites have 140 health and heal 20 health every 0.5 seconds (every 1 second on easy mode). Missiles deal 20, Supers deal 100."
           ]
         },
@@ -408,44 +370,6 @@
             ]}
           ],
           "devNote": "The glass has 4000 health."
-        },
-        {
-          "name": "h_ZebesNotAwake",
-          "requires": [
-            "canAwakenZebes",
-            {"not": "f_ZebesAwake"},
-            "canRiskPermanentLossOfAccess"
-          ]
-        },
-        {
-          "name": "h_frozenEnemyRunway",
-          "requires": [
-            "canEnemyExtendRunway",
-            "canTrickyUseFrozenEnemies"
-          ]
-        },
-        {
-          "name": "h_trickyFrozenEnemyRunway",
-          "requires": [
-            "canTrickyEnemyExtendRunway",
-            "canTrickyUseFrozenEnemies"
-          ]
-        },
-        {
-          "name": "h_midAirShootUp",
-          "requires": [
-            {"or": [
-              {"noFlashSuit": {}},
-              {"and": [
-                "Morph",
-                "canComplexCarryFlashSuit"
-              ]}
-            ]}
-          ],
-          "devNote": [
-            "This represents needing to shoot up or diagonal up in mid-air, which will consume a flash suit.",
-            "A mid-air morph and unmorph avoids losing the flash suit."
-          ]
         },
         {
           "name": "h_runOverRespawningEnemies",
@@ -466,6 +390,53 @@
           "note": [
             "This represents using the speed from Speed Booster to jump or to run off of a ledge."
           ]
+        },
+        {
+          "name": "h_enterLowRaisedMorphTunnel",
+          "requires": [
+            "Morph",
+            {"or": [
+              "Bombs",
+              "h_springJump"
+            ]}
+          ],
+          "note": "Represents entering morph tunnels at 1 or 2 blocks above the ground. Power Grip cannot be used at that height."
+        },
+        {
+          "name": "h_enterHeight3RaisedMorphTunnel",
+          "requires": [
+            "Morph",
+            {"or": [
+              "Bombs",
+              "h_springJump",
+              "Grip"
+            ]}
+          ],
+          "note": "Represents entering morph tunnels at 3 blocks above the ground."
+        },
+        {
+          "name": "h_enterHeight4RaisedMorphTunnel",
+          "requires": [
+            "Morph",
+            {"or": [
+              "h_springJump",
+              "Grip",
+              "canIBJ"
+            ]}
+          ],
+          "note": "Represents entering morph tunnels at 4 blocks above the ground. Single Bombs don't work at this height anymore."
+        },
+        {
+          "name": "h_enterHighRaisedMorphTunnel",
+          "requires": [
+            "Morph",
+            {"or": [
+              "Grip",
+              "canIBJ"
+            ]}
+          ],
+          "note": "Represents entering morph tunnels at heights above where Spring Ball cannot reach anymore.",
+          "devNote": "Depending on circumstances, additonal Hi Jump, Space Jump or Wall Jump requirements are needed."
         }
       ]
     },

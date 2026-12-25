@@ -4,7 +4,6 @@
   "name": "Brinstar Kraid Elevator",
   "area": "Brinstar",
   "subarea": "West",
-  "roomAddress": "0x79E9F",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1, 1],
@@ -16,7 +15,6 @@
       "name": "Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -30,7 +28,6 @@
       "name": "Elevator",
       "nodeType": "door",
       "nodeSubType": "elevator",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "down",
       "mapTileMask": [
         [1, 1],
@@ -43,12 +40,25 @@
       "name": "Right Door",
       "nodeType": "door",
       "nodeSubType": "red",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
         [1, 2],
         [1, 0]
+      ],
+      "locks": [
+        {
+          "name": "Brinstar Kraid Elevator Red Lock",
+          "lockType": "coloredDoor",
+          "unlockStrats": [
+            {
+              "name": "Base",
+              "requires": [
+                "h_openRedDoor"
+              ]
+            }
+          ]
+        }
       ],
       "devNote": "79 - destination 78"
     }
@@ -60,8 +70,8 @@
       "groupName": "Kraid Elevator Room Zoomers",
       "enemyName": "Zoomer",
       "quantity": 3,
-      "betweenNodes": [1, 8],
-      "spawn": ["f_KraidDefeated"]
+      "homeNodes": [3],
+      "spawn": ["f_DefeatedKraid"]
     }
   ],
   "links": [
@@ -69,33 +79,99 @@
       "from": 1,
       "to": [
         {"id": 1},
-        {"id": 2}
+        {"id": 2},
+        {"id": 3}
       ]
     },
     {
       "from": 2,
       "to": [
         {"id": 1},
-        {"id": 2},
-        {"id": 3}
+        {"id": 2}
       ]
     },
     {
       "from": 3,
       "to": [
-        {"id": 2},
+        {"id": 1},
         {"id": 3}
       ]
     }
   ],
   "strats": [
     {
-      "id": 1,
-      "link": [1, 3],
+      "link": [1, 2],
       "name": "Through crumbling Kraid wall",
       "requires": [
-        "f_KraidDefeated"
+        "f_DefeatedKraid"
       ]
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left door, pre-Kraid",
+      "requires": [
+        {"not": "f_DefeatedKraid"}
+      ],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 11,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left door, post-Kraid",
+      "requires": [
+        "f_DefeatedKraid"
+      ],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 9,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Runway, Right door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 11,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark, Left door, pre-Kraid",
+      "requires": [{"not": "f_DefeatedKraid"}],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle"]
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark, Left door, post-Kraid",
+      "requires": ["f_DefeatedKraid"],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "upperMiddle", "lowerMiddle"]
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Ball Spark, Right door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "upperMiddle", "lowerMiddle"]
+        }
+      }
     }
   ],
   "notables": [],

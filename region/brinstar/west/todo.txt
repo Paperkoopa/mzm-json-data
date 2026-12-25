@@ -1,2 +1,4 @@
 - roomAddress
 - More passes over strats (Runway, Power Grip, Morph Ball Tunnels)
+- Shinespark timer requirements
+- 155 Frames of running to charge a Shinespark, note this down somewhere

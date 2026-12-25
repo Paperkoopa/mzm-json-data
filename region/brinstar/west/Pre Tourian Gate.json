@@ -4,7 +4,6 @@
   "name": "Pre Tourian Gate",
   "area": "Brinstar",
   "subarea": "Blue",
-  "roomAddress": "0x79E9F",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1, 1, 1, 1, 1],
@@ -16,7 +15,6 @@
       "name": "Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -28,13 +26,13 @@
           "name": "Brinstar Ambush Room Left Gray Lock",
           "lockType": "gameFlag",
           "lock": [
-            "f_visitedTourianGateRoom"
+            "f_VisitedTourianGate"
           ],
           "unlockStrats": [
             {
               "name": "Base",
               "requires": [],
-              "note": "The enemy can be killed with Power Beam. Door locks after visiting the Tourian gate"
+              "note": "The enemy can be killed with just Power Beam. Door locks after visiting the Tourian Gate"
             }
           ]
         }
@@ -46,7 +44,6 @@
       "name": "Right Door",
       "nodeType": "door",
       "nodeSubType": "gray",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -61,7 +58,7 @@
             {
               "name": "Base",
               "requires": [
-                "f_visitedTourianGateRoom"
+                "f_VisitedTourianGate"
               ],
               "note": "The enemy can be killed with Power Beam, but only spawns after visiting the Tourian gate"
             }
@@ -75,7 +72,6 @@
       "name": "Bottom Passage",
       "nodeType": "door",
       "nodeSubType": "passage",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -93,7 +89,7 @@
       "enemyName": "Dessgeega",
       "quantity": 1,
       "homeNodes": [2],
-      "spawn": ["f_visitedTourianGateRoom"]
+      "spawn": ["f_VisitedTourianGate"]
     }
   ],
   "links": [

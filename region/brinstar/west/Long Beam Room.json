@@ -4,7 +4,6 @@
   "name": "Long Beam Room",
   "area": "Brinstar",
   "subarea": "Blue",
-  "roomAddress": "0x79E9F",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1]
@@ -15,7 +14,6 @@
       "name": "Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "useImplicitComeInNormally": false,
@@ -31,7 +29,6 @@
       "nodeType": "item",
       "nodeSubType": "chozo",
       "nodeItem": "Long",
-      "nodeAddress": "0x7879E",
       "mapTileMask": [
         [2]
       ]
@@ -40,8 +37,7 @@
       "id": 3,
       "name": "Chozo Statue",
       "nodeType": "utility",
-      "nodeSubType": "refill",
-      "nodeAddress": "0x78798",
+      "nodeSubType": "chozo",
       "mapTileMask": [
         [2]
       ]
@@ -83,6 +79,17 @@
           "openEnd": 0
         }
       }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
     }
   ],
   "notables": [],

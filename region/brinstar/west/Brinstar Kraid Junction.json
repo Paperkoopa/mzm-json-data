@@ -4,7 +4,6 @@
   "name": "Brinstar Kraid Junction",
   "area": "Brinstar",
   "subarea": "West",
-  "roomAddress": "0x79E9F",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1],
@@ -19,7 +18,6 @@
       "name": "Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -35,7 +33,6 @@
       "name": "Top Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018eb6",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -51,7 +48,6 @@
       "name": "Bottom Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018eb6",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -68,7 +64,6 @@
       "nodeType": "item",
       "nodeSubType": "visible",
       "nodeItem": "Missile",
-      "nodeAddress": "0x786DE",
       "mapTileMask": [
         [2],
         [1],
@@ -82,7 +77,6 @@
       "name": "Ball Cannon",
       "nodeType": "junction",
       "nodeSubType": "junction",
-      "nodeAddress": "0x0018eb6",
       "mapTileMask": [
         [1],
         [1],
@@ -111,6 +105,11 @@
       "name": "Top Bomb Blocks",
       "obstacleType": "inanimate",
       "note": "These stay permanently destroyed"
+    },
+    {
+      "id": "B",
+      "name": "Bottom Bomb Blocks",
+      "obstacleType": "inanimate"
     },
     {
       "id": "C",
@@ -190,7 +189,6 @@
   ],
   "strats": [
     {
-      "id": 1,
       "link": [1, 1],
       "name": "Leave with Runway, Left",
       "requires": [],
@@ -202,12 +200,12 @@
       }
     },
     {
-      "id": 2,
       "link": [1, 1],
       "name": "Leave with Runway, Left with broken shot blocks",
       "requires": [
         {"obstaclesNotCleared": ["A"]},
-        {"obstaclesCleared": ["C"]}
+        {"obstaclesCleared": ["C"]},
+        "canRiskPermanentLossOfAccess"
       ],
       "exitCondition": {
         "leaveWithRunway": {
@@ -218,7 +216,6 @@
       "note": "Can be made permanently impossible if bomb blocks are broken"
     },
     {
-      "id": 3,
       "link": [2, 2],
       "name": "Leave with Runway, Upper Right",
       "requires": [],
@@ -230,12 +227,12 @@
       }
     },
     {
-      "id": 4,
       "link": [2, 2],
       "name": "Leave with Runway, Upper Right with broken shot blocks",
       "requires": [
         {"obstaclesNotCleared": ["A"]},
-        {"obstaclesCleared": ["C"]}
+        {"obstaclesCleared": ["C"]},
+        "canRiskPermanentLossOfAccess"
       ],
       "exitCondition": {
         "leaveWithRunway": {
@@ -246,65 +243,104 @@
       "note": "Can be made permanently impossible if bomb blocks are broken"
     },
     {
-      "id": 5,
       "link": [1, 6],
       "name": "Break Bridge Bomb Blocks from above",
       "requires": [
-        "h_destroyBombBlocks",
-        "canRiskPermanentLossOfAccess"
-      ]
+        "h_destroyBombBlocks"
+      ],
+      "clearsObstacles": ["A"]
     },
     {
-      "id": 5,
       "link": [6, 1],
       "name": "Break Bridge Bomb Blocks from below",
       "requires": [
         "h_destroyBombBlocks"
       ],
-      "devNote": "TODO: ID, req Morph jump or PBs"
+      "clearsObstacles": ["A"]
     },
     {
-      "id": 6,
       "link": [6, 5],
       "name": "Break Morph Ball Cannon Bomb Blocks",
       "requires": [
         "h_destroyBombBlocks"
-      ]
+      ],
+      "clearsObstacles": ["B"]
     },
     {
-      "id": 7,
       "link": [5, 4],
       "name": "Use Morph Ball Cannon",
       "requires": [
-        "h_useMorphBallCannon"
+        "h_ballCannon"
       ]
     },
     {
-      "id": 8,
       "link": [1, 4],
-      "name": "Shinespark in upper section",
+      "name": "Shinespark from upper section, Left door, (already shinecharged)",
       "entranceCondition": {
-        "comeInWithSpark": {}
+        "comeInShinecharged": {}
       },
-      "requires": [
-        {"shinespark": {"frames": 0, "excessFrames": 0}}
-      ],
-      "devNote": "TODO: Add shinespark frames"
+      "requires": [],
+      "devNote": "TODO: Add ShineCharge Frames"
     },
     {
-      "id": 9,
+      "link": [1, 4],
+      "name": "Shinespark from upper section, Left door, (shinecharging)",
+      "entranceCondition": {
+        "comeInShinecharging": {
+          "length": 12,
+          "openEnd": 0
+        }
+      },
+      "requires": [
+        {"obstaclesNotCleared": ["A"]},
+        "canRiskPermanentLossOfAccess"
+      ]
+    },
+    {
+      "link": [2, 4],
+      "name": "Shinespark from upper section, Right door, (already shinecharged)",
+      "entranceCondition": {
+        "comeInShinecharged": {}
+      },
+      "requires": [],
+      "devNote": "TODO: Add ShineCharge Frames"
+    },
+    {
+      "link": [2, 4],
+      "name": "Shinespark from upper section, Right door, (shinecharging)",
+      "entranceCondition": {
+        "comeInShinecharging": {
+          "length": 12,
+          "openEnd": 0
+        }
+      },
+      "requires": [
+        {"obstaclesNotCleared": ["A"]},
+        "canRiskPermanentLossOfAccess"
+      ]
+    },
+    {
       "link": [6, 4],
-      "name": "Shinespark in lower section",
+      "name": "Shinespark from lower section, (already shinecharged)",
       "entranceCondition": {
-        "comeInWithSpark": {}
+        "comeInShinecharged": {}
       },
-      "requires": [
-        {"shinespark": {"frames": 0, "excessFrames": 0}}
-      ],
-      "devNote": "TODO: Add shinespark frames"
+      "requires": [],
+      "devNote": "TODO: Add ShineCharge Frames"
     },
     {
-      "id": 3,
+      "link": [6, 4],
+      "name": "Shinespark from lower section, (shinecharging)",
+      "entranceCondition": {
+        "comeInShinecharging": {
+          "length": 6,
+          "gentleDownTiles": 2,
+          "openEnd": 0
+        }
+      },
+      "requires": []
+    },
+    {
       "link": [2, 2],
       "name": "Leave with Runway, Lower Right",
       "requires": [],
@@ -313,6 +349,16 @@
           "length": 6,
           "gentleUpTiles": 2,
           "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "lowerMiddle"]
         }
       }
     }

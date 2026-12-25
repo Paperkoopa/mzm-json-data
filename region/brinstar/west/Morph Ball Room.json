@@ -3,8 +3,7 @@
   "id": 0,
   "name": "Morph Ball Room",
   "area": "Brinstar",
-  "subarea": "Blue",
-  "roomAddress": "0x79E9F",
+  "subarea": "West",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [0, 0, 1, 0, 0],
@@ -18,7 +17,6 @@
       "name": "Crateria Shaft",
       "nodeType": "door",
       "nodeSubType": "passage",
-      "nodeAddress": "0x0018eb6",
       "doorOrientation": "up",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -33,7 +31,6 @@
       "name": "Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -49,7 +46,6 @@
       "nodeType": "item",
       "nodeSubType": "visible",
       "nodeItem": "Morph",
-      "nodeAddress": "0x786DE",
       "mapTileMask": [
         [0, 0, 1, 0, 0],
         [0, 0, 1, 0, 0],
@@ -150,7 +146,6 @@
   ],
   "strats": [
     {
-      "id": 1,
       "link": [1, 5],
       "name": "Crumble Blocks from Crateria shaft",
       "entranceCondition": {
@@ -159,18 +154,16 @@
       "requires": []
     },
     {
-      "id": 1,
-      "link": [5, 1],
-      "name": "Go up Crateria shaft",
+      "link": [4, 1],
+      "name": "Ball Cannon up Crateria shaft",
       "requires": [
-        "h_useBallCannon",
+        "h_ballCannon",
         {
           "obstaclesCleared": ["A", "B"]
         }
       ]
     },
     {
-      "id": 2,
       "link": [1, 1],
       "name": "Leave with Runway, Right",
       "requires": [],
@@ -180,6 +173,34 @@
           "openEnd": 1
         }
       }
+    },
+    {
+      "link": [5, 5],
+      "name": "Break Bomb Blocks",
+      "requires": ["h_destroyBombBlocks"],
+      "clearsObstacles": ["A"]
+    },
+    {
+      "link": [5, 4],
+      "name": "Break Power Bomb Blocks",
+      "requires": [{"ammo": {"type": "PowerBomb", "count": 1}}],
+      "clearsObstacles": ["B"]
+    },
+    {
+      "link": [3, 5],
+      "name": "Morph Tunnel",
+      "requires": ["Morph"]
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark, Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle"]
+        }
+      },
+      "devNote": "Technically \"bottom\" position would be possible if we could open the door and spark from the center platform. This does not seem viable."
     }
   ],
   "notables": [],

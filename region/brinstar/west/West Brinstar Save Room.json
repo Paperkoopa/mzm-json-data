@@ -1,0 +1,97 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 36,
+  "name": "West Brinstar Save Room",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Left Door",
+      "nodeType": "door",
+      "nodeSubType": "blue",
+      "doorOrientation": "left",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2]
+      ],
+      "devNote": "77 - destination 76"
+    },
+    {
+      "id": 2,
+      "name": "Save Station",
+      "nodeType": "utility",
+      "nodeSubType": "save",
+      "mapTileMask": [
+        [2]
+      ]
+    }
+  ],
+  "obstacles": [],
+  "enemies": [],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 1},
+        {"id": 2}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 11,
+          "openEnd": 0,
+          "steepUpTiles": 3,
+          "steepDownTiles": 1
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "upperMiddle", "lowerMiddle"]
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ballspark, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle", "bottom"]
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Speed Ball, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithSpeedBall": {}
+      }
+    }
+  ],
+  "notables": [],
+  "nextStratId": 1
+}

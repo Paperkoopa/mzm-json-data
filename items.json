@@ -25,7 +25,8 @@
     {"name": "Gravity", "data": ""},
     {"name": "SpaceJump", "data": ""},
     {"name": "Plasma", "data": ""},
-    {"name": "ScrewAttack", "data": ""}
+    {"name": "ScrewAttack", "data": ""},
+    {"name": "Grip", "data": ""}
   ],
   "expansionItems": [
     {
@@ -34,8 +35,18 @@
       "resource": "regularEnergy",
       "resourceAmount": 100
     },
-    {"name": "Super", "data": "", "resource": "super", "resourceAmount": 2},
-    {"name": "Missile", "data": "", "resource": "missile", "resourceAmount": 5},
+    {
+      "name": "Super",
+      "data": "",
+      "resource": "super",
+      "resourceAmount": 2
+    },
+    {
+      "name": "Missile",
+      "data": "",
+      "resource": "missile",
+      "resourceAmount": 5
+    },
     {
       "name": "PowerBomb",
       "data": "",
@@ -59,7 +70,7 @@
     "f_DestroyedLarvas",
     "f_HintStatueBrinstarEast",
     "f_HintStatueBrinstarWestFirst",
-    "f_HintStatueBrinstarWestHigh",
+    "f_HintStatueBrinstarWestTiny",
     "f_HintStatueBrinstarPostKraid",
     "f_HintStatueNorfairEast",
     "f_HintStatueNorfairTop",

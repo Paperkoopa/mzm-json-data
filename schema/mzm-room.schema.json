@@ -352,7 +352,7 @@
                 "position": {
                   "type": "string",
                   "description": "Required position in the doorway while entering.",
-                  "enum": ["top", "uppermiddle", "lowermiddle", "bottom"]
+                  "enum": ["top", "upperMiddle", "lowerMiddle", "bottom"]
                 }
               }
             },
@@ -779,10 +779,17 @@
               "required": [],
               "additionalProperties": false,
               "properties": {
-                "position": {
-                  "type": "string",
-                  "description": "Possible positions in the doorway while exiting.",
-                  "enum": ["top", "middle", "bottom"]
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "middle",
+                      "bottom"
+                    ]
+                  },
+                  "description": "Possible positions in the doorway while exiting."
                 }
               }
             },
@@ -793,10 +800,18 @@
               "required": [],
               "additionalProperties": false,
               "properties": {
-                "position": {
-                  "type": "string",
-                  "description": "Possible positions in the doorway while exiting.",
-                  "enum": ["top", "upppermiddle", "lowermiddle", "bottom"]
+                "positions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "top",
+                      "upperMiddle",
+                      "lowerMiddle",
+                      "bottom"
+                    ]
+                  },
+                  "description": "Possible positions in the doorway while exiting."
                 }
               }
             },
@@ -938,50 +953,6 @@
                 }
               }
             },
-            "leaveWithStoredFallSpeed": {
-              "type": "object",
-              "title": "Leave With Stored Fall Speed",
-              "description": "Represents that Samus has stored a high vertical fall speed value that will clip through the floor with the next use of Moonfall.",
-              "required": ["fallSpeedInTiles"],
-              "additionalProperties": false,
-              "properties": {
-                "fallSpeedInTiles": {
-                  "type": "integer",
-                  "title": "Fall Speed in Tiles",
-                  "description": "The number of tiles Samus would clip through by Moonfalling on top of a solid floor.",
-                  "maximum": 2
-                }
-              }
-            },
-            "leaveWithGModeSetup": {
-              "type": "object",
-              "title": "Leave With G-Mode Setup",
-              "description": "Represents that Samus can leave through this door while taking damage through the transition, in a pose that would allow using X-Ray on the first frame after the transition. This is for setting up to enter R-mode or direct G-mode in the next room.",
-              "required": [],
-              "additionalProperties": false,
-              "properties": {
-                "knockback": {
-                  "type": "boolean",
-                  "default": true,
-                  "title": "Leaves With Knockback",
-                  "description": "If true, then Samus gets knockback frames through the transition."
-                }
-              }
-            },
-            "leaveWithGMode": {
-              "type": "object",
-              "title": "Leave With G-Mode",
-              "description": "Represents that Samus can leave through this door while in G-mode, resulting in indirect G-mode in the next room.",
-              "required": ["morphed"],
-              "additionalProperties": false,
-              "properties": {
-                "morphed": {
-                  "type": "boolean",
-                  "title": "Morphed",
-                  "description": "If true, then this strat results in leaving the room in a morphed state, either by maintaining artificial morph or by having the Morph item."
-                }
-              }
-            },
             "leaveWithDoorFrameBelow": {
               "type": "object",
               "description": "Represents that Samus can leave through this door with a jump in the door frame, e.g. using a wall-jump or Space Jump.",
@@ -1038,147 +1009,8 @@
                   }
                 }
               }
-            },
-            "leaveWithGrappleSwing": {
-              "type": "object",
-              "description": "Represents that Samus can leave through this door by swinging using Grapple, allowing Samus to carry momentum and the ability to grapple jump in the next room.",
-              "required": ["blocks"],
-              "additionalProperties": false,
-              "properties": {
-                "blocks": {
-                  "type": "array",
-                  "description": "A list of tile coordinates of blocks that Samus could be grappled to, to swing out of the room.",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": ["position"],
-                    "properties": {
-                      "position": {
-                        "type": "array",
-                        "description": "Coordinates of a block that Samus could be grappled to, to swing out of the room.",
-                        "minItems": 2,
-                        "maxItems": 2,
-                        "items": {
-                          "type": "number",
-                          "description": "X or Y coordinate measured as a tile count, with 0 representing the top or left-most tile of the screen containing the door."
-                        }
-                      },
-                      "environment": {
-                        "type": "string",
-                        "description": "Environment that Samus is in while using this block to swing out of the room.",
-                        "enum": ["water", "air"],
-                        "default": "air"
-                      },
-                      "obstructions": {
-                        "type": "array",
-                        "description": "Coordinates of blocks that Samus must avoid while swinging out of the room.",
-                        "default": [],
-                        "items": {
-                          "type": "array",
-                          "minItems": 2,
-                          "maxItems": 2,
-                          "items": {
-                            "type": "integer",
-                            "description": "X or Y coordinate measured as a tile count, with 0 representing the top or left-most tile of the screen containing the door."
-                          }
-                        }
-                      },
-                      "note": {
-                        "$ref" : "mzm-note.schema.json#/definitions/note"
-                      },
-                      "devNote": {
-                        "$ref" : "mzm-note.schema.json#/definitions/devNote"
-                      }
-                    }
-                  }
-                }
-              }
-            },
-            "leaveWithGrappleJump": {
-              "type": "object",
-              "description": "Represents that Samus can leave through this door by grapple jumping vertically through the door, with no horizontal momentum.",
-              "required": ["position"],
-              "additionalProperties": false,
-              "properties": {
-                "position": {
-                  "type": "string",
-                  "description": "Possible horizontal position in the doorway when exiting.",
-                  "enum": ["left", "right", "any"]
-                }
-              }
-            },
-            "leaveWithGrappleTeleport": {
-              "type": "object",
-              "description": "Represents that Samus can leave through this door while grappling, which can enable a teleport in the next room.",
-              "required": ["blockPositions"],
-              "additionalProperties": false,
-              "properties": {
-                "blockPositions": {
-                  "type": "array",
-                  "description": "A list of tile coordinates of (grapple) blocks that Samus could be grappled to while exiting the room.",
-                  "items": {
-                    "type": "array",
-                    "description": "Coordinates of a (grapple) block that Samus could be grappled to while exiting the room.",
-                    "minItems": 2,
-                    "maxItems": 2,
-                    "items": {
-                      "type": "integer",
-                      "description": "X or Y coordinate measured as a tile count, with 0 representing the top or left-most tile of the room."
-                    }
-                  }
-                }
-              }
-            },
-            "leaveWithSamusEaterTeleport": {
-              "type": "object",
-              "description": "Represents that Samus can leave through this door immediately after exiting G-mode, in such a way that Samus is teleported to the position of a Samus Eater at the start of the transition.",
-              "required": ["floorPositions", "ceilingPositions"],
-              "additionalProperties": false,
-              "properties": {
-                "floorPositions": {
-                  "type": "array",
-                  "description": "A list of screen-local tile coordinates of floor Samus Eaters, indicating the left-most tile of the Samus Eater that Samus can interact with.",
-                  "items": {
-                    "type": "array",
-                    "minItems": 2,
-                    "maxItems": 2,
-                    "items": {
-                      "type": "integer",
-                      "description": "X or Y coordinate measured as a tile count, with 0 representing the top or left-most tile of the screen.",
-                      "minimum": 0,
-                      "maximum": 15
-                    }
-                  }
-                },
-                "ceilingPositions": {
-                  "type": "array",
-                  "description": "A list of screen-local tile coordinates of ceiling Samus Eaters, indicating the left-most tile of the Samus Eater that Samus can interact with.",
-                  "items": {
-                    "type": "array",
-                    "minItems": 2,
-                    "maxItems": 2,
-                    "items": {
-                      "type": "integer",
-                      "description": "X or Y coordinate measured as a tile count, with 0 representing the top or left-most tile of the screen."
-                    }
-                  }
-                }
-              }
-            },
-            "leaveWithSuperSink": {
-              "type": "object",
-              "description": "Represents that Samus can leave through this door while morphed and continuing to gain fall speed from a super sink.",
-              "additionalProperties": false,
-              "properties": {}
             }
           }
-        },
-        "gModeRegainMobility": {
-          "type": "object",
-          "description": "Indicates that this strat allows Samus, after entering with G-mode immobile, to regain mobility (by taking knockback from an enemy) while staying in G-mode.",
-          "required": [],
-          "additionalProperties": false,
-          "properties": {}
         },
         "bypassesDoorShell": {
           "type": ["boolean", "string"],

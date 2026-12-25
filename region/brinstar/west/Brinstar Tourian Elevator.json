@@ -3,8 +3,7 @@
   "id": 11,
   "name": "Brinstar Tourian Elevator",
   "area": "Brinstar",
-  "subarea": "Blue",
-  "roomAddress": "0x79E9F",
+  "subarea": "West",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1],
@@ -16,7 +15,6 @@
       "name": "Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -30,7 +28,6 @@
       "name": "Elevator",
       "nodeType": "door",
       "nodeSubType": "elevator",
-      "nodeAddress": "0x0018e9e",
       "doorOrientation": "down",
       "mapTileMask": [
         [1],
@@ -58,7 +55,30 @@
       ]
     }
   ],
-  "strats": [],
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 12,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
+    }
+  ],
   "notables": [],
   "nextStratId": 76,
   "nextNotableId": 1

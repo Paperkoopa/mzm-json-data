@@ -4,7 +4,6 @@
   "name": "Ceiling E-Tank Room",
   "area": "Brinstar",
   "subarea": "Blue",
-  "roomAddress": "0x79F64",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1, 1, 1, 1]
@@ -15,7 +14,6 @@
       "name": "Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ee6",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "viewableNodes": [
@@ -38,7 +36,6 @@
       "name": "Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -51,7 +48,6 @@
       "nodeType": "item",
       "nodeSubType": "hidden",
       "nodeItem": "ETank",
-      "nodeAddress": "0x7879E",
       "mapTileMask": [
         [1, 2, 1, 1]
       ]
@@ -61,20 +57,12 @@
       "name": "Chozo Hint Statue",
       "nodeType": "utility",
       "nodeSubType": "chozoHintStatue",
-      "nodeAddress": "0x78798",
       "mapTileMask": [
         [1, 1, 2, 2]
       ]
     }
   ],
-  "obstacles": [
-    {
-      "id": "A",
-      "name": "Chozo Hint Statue",
-      "obstacleType": "inanimate",
-      "note": "Not lowerable from the right side"
-    }
-  ],
+  "obstacles": [],
   "enemies": [
     {
       "id": "e1",
@@ -82,7 +70,7 @@
       "enemyName": "GreenSkree",
       "quantity": 3,
       "homeNodes": [1],
-      "stopSpawn": ["f_RidleyDefeated"]
+      "stopSpawn": ["f_DefeatedRidley"]
     },
     {
       "id": "e2",
@@ -90,8 +78,8 @@
       "enemyName": "WhiteSkree",
       "quantity": 3,
       "homeNodes": [1],
-      "spawn": ["f_RidleyDefeated"],
-      "note": "Skrees are replaced by tougher ones after Ridley is defeated, allowing for ice beam to freeze instead killing them"
+      "spawn": ["f_DefeatedRidley"],
+      "note": "Skrees are replaced by tougher ones after Ridley is defeated, allowing for ice beam to freeze instead killing them."
     }
   ],
   "links": [
@@ -125,5 +113,160 @@
       ]
     }
   ],
-  "strats": []
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Left",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 5,
+          "openEnd": 1
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark, Left, Lower",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": [
+            "lowerMiddle"
+          ]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Runway, Right, Statue Up",
+      "requires": [
+        {"not": "f_HintStatueBrinstarWestFirst"}
+      ],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 7,
+          "openEnd": 1,
+          "steepDownTiles": 2
+        }
+      },
+      "note": "The platform extends one tile further than visible."
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Runway, Right, Statue Down",
+      "requires": [
+        "f_HintStatueBrinstarWestFirst"
+      ],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 8,
+          "openEnd": 1,
+          "steepDownTiles": 2
+        }
+      },
+      "note": "Can use the Hint Statue to extend the runway."
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Ball Spark, Right",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": [
+            "top",
+            "upperMiddle",
+            "lowerMiddle"
+          ]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [1, 3],
+      "name": "Space Jump",
+      "requires": ["SpaceJump"]
+    },
+    {
+      "link": [1, 3],
+      "name": "Ice Platform",
+      "requires": [
+        "Ice",
+        "f_DefeatedRidley"
+      ],
+      "note": "Skrees are replaced by tougher ones after Ridley is defeated, allowing for ice beam to freeze instead killing them."
+    },
+    {
+      "link": [1, 3],
+      "name": "Come in Shinecharging, Shinespark (From Left Door)",
+      "requires": [
+        {"or": [
+          "canTrickyDodgeEnemies",
+          "h_hasBeamUpgrade",
+          "ScrewAttack",
+          {"ammo": {"type": "Missile", "count": 2}},
+          {"ammo": {"type": "Super", "count": 2}},
+          {"and": [
+            {"ammo": {"type": "Missile", "count": 1}},
+            {"ammo": {"type": "Super", "count": 1}}
+          ]},
+          {"ammo": {"type": "PowerBomb", "count": 1}}
+        ]}
+      ],
+      "entranceCondition": {
+        "comeInShinecharging": {
+          "length": 5,
+          "openEnd": 1
+        }
+      },
+      "note": [
+        "Break the shot block and then Shinepark up into the item.",
+        "This requires evading the rightmost Skree, which can be done by juking it towards the left or by kill it.",
+        "There is not enough time to let the Skree destroy itself and still get the Shinespark out."
+      ]
+    },
+{
+      "link": [2, 3],
+      "name": "Come in Shinecharging, Shinespark (From Right Door)",
+      "requires": [
+        "f_HintStatueBrinstarWestFirst",
+        "canShinesparkRecharge",
+        {"or": [
+          "h_hasBeamUpgrade",
+          "ScrewAttack",
+          {"ammo": {"type": "Missile", "count": 2}},
+          {"ammo": {"type": "Super", "count": 2}},
+          {"and": [
+            {"ammo": {"type": "Missile", "count": 1}},
+            {"ammo": {"type": "Super", "count": 1}}
+          ]},
+          {"ammo": {"type": "PowerBomb", "count": 1}}
+        ]}
+      ],
+      "entranceCondition": {
+        "comeInShinecharging": {
+          "length": 17,
+          "openEnd": 1,
+          "steepUpTiles": 1
+        }
+      },
+      "note": [
+        "Recharge the Shinespark on the slope left of the statue, morph, break the shot block and then Shinepark up into the item.",
+        "This requires killing the rightmost Skree. If we arrive from the right, we can't just juke the Skree and have to actively kill it.",
+        "There is not enough time to let the Skree destroy itself and still get the Shinespark out."
+      ]
+    },
+    {
+      "link": [4, 2],
+      "name": "Lower Hint Statue",
+      "requires": ["Morph"],
+      "setsFlags": ["f_HintStatueBrinstarWestFirst"]
+    },
+    {
+      "link": [2, 4],
+      "name": "Lowered Hint Statue",
+      "requires": ["f_HintStatueBrinstarWestFirst"]
+    }
+  ]
 }

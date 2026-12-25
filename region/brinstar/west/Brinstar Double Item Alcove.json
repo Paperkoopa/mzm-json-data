@@ -1,0 +1,176 @@
+{
+  "$schema": "../../../schema/mzm-room.schema.json",
+  "id": 41,
+  "name": "Brinstar Double Item Alcove",
+  "area": "Brinstar",
+  "subarea": "West",
+  "roomEnvironments": [{"heated": false}],
+  "mapTileMask": [
+    [1],
+    [1],
+    [1]
+  ],
+  "nodes": [
+    {
+      "id": 1,
+      "name": "Top Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [1],
+        [1],
+        [2]
+      ],
+      "devNote": "93 - destination 92"
+    },
+    {
+      "id": 2,
+      "name": "Bottom Passage",
+      "nodeType": "door",
+      "nodeSubType": "passage",
+      "doorOrientation": "right",
+      "doorEnvironments": [{"physics": "air"}],
+      "mapTileMask": [
+        [2],
+        [1],
+        [1]
+      ],
+      "devNote": "94 - destination 95"
+    },
+    {
+      "id": 3,
+      "name": "Upper Item",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Missile",
+      "mapTileMask": [
+        [1],
+        [2],
+        [1]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Lower Item",
+      "nodeType": "item",
+      "nodeSubType": "visible",
+      "nodeItem": "Super",
+      "mapTileMask": [
+        [1],
+        [1],
+        [2]
+      ]
+    }
+  ],
+  "obstacles": [
+    {
+        "id": "A",
+        "name": "Speed Booster Blocks",
+        "obstacleType": "inanimate"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "e1",
+      "groupName": "Top Skrees",
+      "enemyName": "Skree",
+      "quantity": 2,
+      "homeNodes": [2]
+    },
+    {
+      "id": "e2",
+      "groupName": "Middle Skree",
+      "enemyName": "Skree",
+      "quantity": 1,
+      "betweenNodes": [2, 3]
+    },
+    {
+      "id": "e3",
+      "groupName": "Zoomers",
+      "enemyName": "Zoomer",
+      "quantity": 6,
+      "betweenNodes": [2, 3]
+    },
+    {
+      "id": "e2",
+      "groupName": "Lower Skree",
+      "enemyName": "Skree",
+      "quantity": 1,
+      "homeNodes": [3]
+    }
+  ],
+  "links": [
+    {
+      "from": 1,
+      "to": [
+        {"id": 1},
+        {"id": 4}
+      ]
+    },
+    {
+      "from": 2,
+      "to": [
+        {"id": 2},
+        {"id": 3}
+      ]
+    },
+    {
+      "from": 3,
+      "to": [
+        {"id": 1},
+        {"id": 3}
+      ]
+    }
+  ],
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark, Top passage",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {}
+      }
+    },
+    {
+      "link": [2, 3],
+      "name": "Crumble Block Drop",
+      "entranceCondition": {
+        "comeInNormally": {}
+      },
+      "requires": []
+    },
+    {
+      "link": [3, 1],
+      "name": "Crumble Block Drop",
+      "requires": []
+    },
+    {
+      "link": [1, 4],
+      "name": "Ball Spark through Speed Booster Blocks",
+      "requires": [],
+      "entranceCondition": {
+        "comeInWithBallSpark": {}
+      },
+      "clearsObstacles": ["A"]
+    },
+    {
+      "link": [1, 4],
+      "name": "Ball Spark through Speed Booster Blocks",
+      "requires": [],
+      "entranceCondition": {
+        "comeInSpeedballing": {}
+      },
+      "clearsObstacles": ["A"]
+    },
+    {
+      "link": [4, 1],
+      "name": "Return through Speed Booster Blocks",
+      "requires": [{"obstaclesCleared": ["A"]}]
+    }
+  ],
+  "notables": [],
+  "nextStratId": 1,
+  "nextNotableId": 1
+}

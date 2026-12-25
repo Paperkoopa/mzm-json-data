@@ -523,22 +523,7 @@ __Example:__
 
 __Additional considerations__
 
-* A `canShineCharge` object implicitly requires the Speed Booster item and `canDash` tech. Energy requirements for the shinespark (if applicable) are specified separately using a `shinespark` object. A `canShineCharge` requirement causes a loss of any flash suit or blue suit.
-
-#### getBlueSpeed object
-
-A `getBlueSpeed` object represents the need for Samus to be able to gain blue speed using a specified runway. It is very similar to `canShineCharge`, including the same set of properties and the same implicit requirements, except that `getBlueSpeed` does not result in the loss of flash suit (it does still result in loss of blue suit). Instead of crouching to enter a shinecharge state for performing a shinespark, `getBlueSpeed` involves using the blue speed directly, such as to destroy enemies, bomb blocks, or Speed blocks.
-
-
-__Example:__
-```json
-{"getBlueSpeed": {
-  "usedTiles": 25,
-  "steepUpTiles": 3,
-  "steepDownTiles": 3,
-  "openEnd": 1
-}},
-```
+* A `canShineCharge` object implicitly requires the Speed Booster item.
 
 #### speedBall object
 

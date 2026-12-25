@@ -4,7 +4,6 @@
   "name": "Blue Brinstar Main Shaft",
   "area": "Brinstar",
   "subarea": "Blue",
-  "roomAddress": "0x79F64",
   "roomEnvironments": [{"heated": false}],
   "mapTileMask": [
     [1],
@@ -27,7 +26,6 @@
       "name": "Bottom Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ee6",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -51,7 +49,6 @@
       "name": "Top Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -75,7 +72,6 @@
       "name": "Middle Left Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -99,7 +95,6 @@
       "name": "Top Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -123,7 +118,6 @@
       "name": "Bottom Right Door",
       "nodeType": "door",
       "nodeSubType": "blue",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -147,7 +141,6 @@
       "name": "Top Right Morph Tunnel",
       "nodeType": "door",
       "nodeSubType": "passage",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -171,7 +164,6 @@
       "name": "Bottom Right Morph Tunnel",
       "nodeType": "door",
       "nodeSubType": "passage",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "right",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -195,7 +187,6 @@
       "name": "Bottom Left Morph Tunnel",
       "nodeType": "door",
       "nodeSubType": "passage",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -219,7 +210,6 @@
       "name": "Top Left Morph Tunnel",
       "nodeType": "door",
       "nodeSubType": "passage",
-      "nodeAddress": "0x0018ef2",
       "doorOrientation": "left",
       "doorEnvironments": [{"physics": "air"}],
       "mapTileMask": [
@@ -270,67 +260,17 @@
   "enemies": [
     {
       "id": "e1",
-      "groupName": "Blue Brinstar Shaft Bottom Zoomer",
+      "groupName": "West Brinstar Shaft Zoomers",
       "enemyName": "Zoomer",
-      "quantity": 1,
-      "betweenNodes": [1, 8],
-      "devNote": "TODO: Fix homeNodes"
+      "quantity": 7,
+      "homeNodes": [10]
     },
     {
       "id": "e2",
-      "groupName": "Blue Brinstar Shaft Bottom Ripper",
+      "groupName": "West Brinstar Shaft Rippers",
       "enemyName": "Ripper",
-      "quantity": 1,
-      "betweenNodes": [1, 8],
-      "devNote": "TODO: Fix homeNodes"
-    },
-    {
-      "id": "e3",
-      "groupName": "Blue Brinstar Shaft Lower Middle Zoomers",
-      "enemyName": "Zoomer",
-      "quantity": 3,
-      "betweenNodes": [6, 7],
-      "devNote": "TODO: Fix homeNodes"
-    },
-    {
-      "id": "e4",
-      "groupName": "Blue Brinstar Shaft Lower Middle Ripper",
-      "enemyName": "Ripper",
-      "quantity": 1,
-      "betweenNodes": [6, 7],
-      "devNote": "TODO: Fix homeNodes"
-    },
-    {
-      "id": "e5",
-      "groupName": "Blue Brinstar Shaft Upper Middle Zoomer",
-      "enemyName": "Zoomer",
-      "quantity": 1,
-      "betweenNodes": [3, 4],
-      "devNote": "TODO: Fix homeNodes"
-    },
-    {
-      "id": "e6",
-      "groupName": "Blue Brinstar Shaft Upper Middle Ripper",
-      "enemyName": "Ripper",
-      "quantity": 1,
-      "betweenNodes": [3, 4],
-      "devNote": "TODO: Fix homeNodes"
-    },
-    {
-      "id": "e7",
-      "groupName": "Blue Brinstar Shaft Top Zoomers",
-      "enemyName": "Zoomer",
-      "quantity": 2,
-      "betweenNodes": [4, 5],
-      "devNote": "TODO: Fix homeNodes"
-    },
-    {
-      "id": "e8",
-      "groupName": "Blue Brinstar Shaft Top Rippers",
-      "enemyName": "Ripper",
-      "quantity": 2,
-      "betweenNodes": [4, 5],
-      "devNote": "TODO: Fix homeNodes"
+      "quantity": 5,
+      "homeNodes": [10]
     }
   ],
   "links": [
@@ -413,9 +353,227 @@
       ]
     }
   ],
-  "strats": [],
+  "strats": [
+    {
+      "link": [1, 1],
+      "name": "Leave with Runway, Bottom Left door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 13,
+          "openEnd": 0,
+          "steepUpTiles": 1,
+          "gentleDownTiles": 2
+        }
+      }
+    },
+    {
+      "link": [1, 1],
+      "name": "Leave with Ball Spark, Bottom Left door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["upperMiddle", "lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [5, 5],
+      "name": "Leave with Runway, Bottom Right door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 13,
+          "openEnd": 0,
+          "steepDownTiles": 1,
+          "gentleUpTiles": 2
+        }
+      }
+    },
+    {
+      "link": [5, 5],
+      "name": "Leave with Ball Spark, Bottom Right door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["upperMiddle", "lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [7, 8],
+      "name": "Leave with Ball Spark, Bottom Left tunnel (from Bottom Right tunnel)",
+      "requires": [],
+      "entranceCondition": {
+        "comeInWithBallSpark": {}
+      },
+      "exitCondition": {
+        "leaveWithBallSpark": {}
+      }
+    },
+    {
+      "link": [10, 8],
+      "name": "Leave with Ball Spark, Bottom Left tunnel",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {}
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [10, 7],
+      "name": "Leave with Ball Spark, Bottom Right tunnel",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {}
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [8, 7],
+      "name": "Leave with Ball Spark, Bottom Right tunnel (from Bottom Left tunnel)",
+      "requires": [],
+      "entranceCondition": {
+        "comeInWithBallSpark": {}
+      },
+      "exitCondition": {
+        "leaveWithBallSpark": {}
+      }
+    },
+    {
+      "link": [10, 7],
+      "name": "Bottom Right Morph tunnel",
+      "requires": [
+        {"or": [
+          "h_enterHeight4RaisedMorphTunnel",
+          "canMidAirMorph",
+          {"and": [
+            {"or": [
+              "HiJump",
+              "SpaceJump"
+            ]},
+            "canTrivialMidAirMorph"
+          ]}
+        ]}
+      ]
+    },
+    {
+      "link": [7, 10],
+      "name": "Bottom Left Morph tunnel",
+      "requires": [
+        "canConsecutiveWallJump",
+        {"or": [
+          "h_enterHighRaisedMorphTunnel",
+          "canMidAirMorph"
+        ]}
+      ]
+    },
+    {
+      "link": [10, 9],
+      "name": "Break Bomb Block to enter Upper Left Morph tunnel",
+      "requires": [
+        "h_destroyBombBlocks",
+        "Morph",
+        {"or": [
+          "canUseFrozenEnemies",
+          "canWallJump"
+        ]}
+      ],
+      "clearsObstacles": ["A"]
+    },
+    {
+      "link": [9, 10],
+      "name": "Break Bomb Block to exit Upper Left Morph tunnel",
+      "requires": [
+        "h_destroyBombBlocks",
+        "Morph"
+      ],
+      "clearsObstacles": ["A"]
+    },
+    {
+      "link": [4, 4],
+      "name": "Leave with Runway, Top Right Door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 3,
+          "openEnd": 0
+        }
+      }
+    },
+    {
+      "link": [4, 4],
+      "name": "Leave with Ball Spark, Top Right Door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["top", "lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [3, 3],
+      "name": "Leave with Runway, Middle Left Door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 5,
+          "openEnd": 0,
+          "gentleDownTiles": 2
+        }
+      }
+    },
+    {
+      "link": [3, 3],
+      "name": "Leave with Ball Spark, Middle Left Door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["upperMiddle", "lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+
+    {
+      "link": [2, 2],
+      "name": "Leave with Runway, Upper Left Door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithRunway": {
+          "length": 4,
+          "openEnd": 1
+        }
+      }
+    },
+    {
+      "link": [2, 2],
+      "name": "Leave with Ball Spark, Upper Left Door",
+      "requires": [],
+      "exitCondition": {
+        "leaveWithBallSpark": {
+          "positions": ["lowerMiddle"]
+        }
+      },
+      "startsWithShineCharge": true
+    },
+    {
+      "link": [6, 6],
+      "name": "Top Right Morph tunnel",
+      "requires": [
+        {"or": [
+          "h_enterHighRaisedMorphTunnel",
+          "Grip"
+        ]}
+      ],
+      "note": "Entering this tunnel is possible by just hanging off the left platform edge and jumping over to grip to the tunnel edge."
+    }
+  ],
   "notables": [],
-  "nextStratId": 72,
-  "nextNotableId": 8
+  "nextStratId": 1,
+  "nextNotableId": 1
 }
 
